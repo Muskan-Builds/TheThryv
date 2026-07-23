@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Thryv Media | Our Story, Culture & Expertise</title>
+    <meta name="description" content="Discover the story behind Thryv Media — who we are, what we believe, our expertise, and why leading brands trust us to deliver premium digital experiences.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* ── Individual About Page Overrides ── */
+        .about-ind-hero {
+            padding-top: calc(var(--nav-height) + 7rem);
+            padding-bottom: 6rem;
+            background: var(--dark-bg);
+            overflow: hidden;
+            position: relative;
+        }
+        .about-ind-hero::after {
+            content: 'THRYV';
+            position: absolute;
+            bottom: -2rem;
+            right: -1rem;
+            font-size: clamp(8rem, 18vw, 16rem);
+            font-weight: 900;
+            color: rgba(255,255,255,0.02);
+            letter-spacing: -0.05em;
+            pointer-events: none;
+            user-select: none;
+            line-height: 1;
+        }
+        .about-ind-hero .container {
+            position: relative;
+            z-index: 2;
+        }
+        .about-ind-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent-color);
+            margin-bottom: 2rem;
+        }
+        .about-ind-badge::before {
+            content: '';
+            display: block;
+            width: 28px;
+            height: 1px;
+            background: var(--accent-color);
+        }
+        .about-ind-title {
+            font-size: clamp(2.8rem, 7vw, 6rem);
+            line-height: 1.0;
+            letter-spacing: -0.04em;
+            max-width: 780px;
+            margin-bottom: 2.5rem;
+        }
+        .about-ind-lead {
+            font-size: 1.25rem;
+            color: var(--dark-text-muted);
+            line-height: 1.75;
+            max-width: 600px;
+            border-left: 3px solid var(--accent-color);
+            padding-left: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        .about-ind-hero-ctas {
+            display: flex;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        /* ── Story Strip (Two-column alternating) ── */
+        .story-section {
+            padding: 8rem 0;
+            background: var(--light-bg);
+        }
+        .story-block {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+            margin-bottom: 7rem;
+        }
+        .story-block:last-child { margin-bottom: 0; }
+        .story-block.reverse { direction: rtl; }
+        .story-block.reverse > * { direction: ltr; }
+        .story-text-tag {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+        .story-text h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+            color: var(--light-text);
+        }
+        .story-text p {
+            font-size: 1.05rem;
+            color: var(--light-text-muted);
+            line-height: 1.85;
+            margin-bottom: 1.25rem;
+        }
+        .story-visual {
+            border-radius: 28px;
+            overflow: hidden;
+            position: relative;
+        }
+        .story-visual-inner {
+            aspect-ratio: 4/3;
+            background: var(--dark-bg-alt);
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .story-visual-inner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--accent-gradient);
+            opacity: 0.06;
+        }
+        .story-visual-emoji {
+            font-size: 5rem;
+            position: relative;
+            z-index: 1;
+        }
+        .story-visual-num {
+            position: absolute;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            font-size: 5rem;
+            font-weight: 900;
+            color: rgba(255,255,255,0.04);
+            line-height: 1;
+        }
+
+        /* ── Expertise Grid ── */
+        .expertise-section {
+            padding: 8rem 0;
+            background: var(--dark-bg-alt);
+        }
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 3.5rem;
+        }
+        .expertise-card {
+            padding: 2.5rem 2rem;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 20px;
+            transition: all var(--trans-med);
+        }
+        .expertise-card:hover {
+            background: rgba(255,255,255,0.04);
+            border-color: rgba(115,175,25,0.25);
+            transform: translateY(-6px);
+        }
+        .expertise-icon {
+            font-size: 2.2rem;
+            margin-bottom: 1.25rem;
+        }
+        .expertise-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--dark-text);
+            margin-bottom: 0.75rem;
+        }
+        .expertise-card p {
+            font-size: 0.875rem;
+            color: var(--dark-text-muted);
+            line-height: 1.7;
+        }
+        .expertise-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.25rem;
+        }
+        .expertise-tag {
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            padding: 0.25rem 0.7rem;
+            border-radius: 50px;
+            border: 1px solid rgba(115,175,25,0.3);
+            color: var(--accent-color);
+            background: rgba(115,175,25,0.05);
+        }
+
+        /* ── Why Us (Dark feature strip) ── */
+        .why-section {
+            padding: 8rem 0;
+            background: var(--dark-bg);
+        }
+        .why-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: start;
+            margin-top: 4rem;
+        }
+        .why-feature {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        .why-feature:last-child { margin-bottom: 0; }
+        .why-icon-wrap {
+            flex-shrink: 0;
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: rgba(115,175,25,0.1);
+            border: 1px solid rgba(115,175,25,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        .why-feature-text h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark-text);
+            margin-bottom: 0.5rem;
+        }
+        .why-feature-text p {
+            font-size: 0.9rem;
+            color: var(--dark-text-muted);
+            line-height: 1.7;
+        }
+        .why-right-quote {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 28px;
+            padding: 3.5rem;
+            position: sticky;
+            top: 7rem;
+        }
+        .quote-mark {
+            font-size: 5rem;
+            line-height: 0.6;
+            color: var(--accent-color);
+            opacity: 0.3;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1.5rem;
+        }
+        .why-right-quote blockquote {
+            font-size: 1.45rem;
+            font-weight: 500;
+            line-height: 1.65;
+            color: var(--dark-text);
+            margin-bottom: 2rem;
+            font-style: italic;
+            font-family: 'Playfair Display', serif;
+        }
+        .quote-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .quote-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #fff;
+            font-size: 0.85rem;
+        }
+        .quote-meta strong {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--dark-text);
+            font-weight: 700;
+        }
+        .quote-meta span {
+            font-size: 0.78rem;
+            color: var(--dark-text-muted);
+        }
+
+        /* ── Responsive ── */
+        @media screen and (max-width: 1024px) {
+            .expertise-grid { grid-template-columns: repeat(2, 1fr); }
+            .why-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .why-right-quote { position: static; }
+            .story-block { grid-template-columns: 1fr; gap: 3rem; }
+            .story-block.reverse { direction: ltr; }
+        }
+        @media screen and (max-width: 768px) {
+            .expertise-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div id="cursor-dot" class="cursor-dot"></div>
+
+    <nav class="navbar dark-nav" id="navbar">
+        <div class="logo">
+            <a href="index.html"><img src="assets/images/logo_brand.jpg" alt="Thryv Media Logo" class="nav-logo-brand"></a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="hover-link">HOME</a></li>
+            <li><a href="about.html" class="hover-link active-link">ABOUT US</a></li>
+            <li><a href="services.html" class="hover-link">SERVICES</a></li>
+            <li><a href="work.html" class="hover-link">OUR WORK</a></li>
+        </ul>
+        <a href="contact.html" class="btn-outline">CONTACT US</a>
+        <div class="burger" id="burger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+    <div class="nav-overlay" id="nav-overlay">
+        <ul class="overlay-links">
+            <li><a href="index.html" class="nav-item">Home</a></li>
+            <li><a href="about.html" class="nav-item">About Us</a></li>
+            <li><a href="services.html" class="nav-item">Services</a></li>
+            <li><a href="work.html" class="nav-item">Our Work</a></li>
+            <li><a href="contact.html" class="nav-item">Contact Us</a></li>
+        </ul>
+    </div>
+
+    <main>
+
+        <!-- ══════════════════════════════
+             HERO — The story introduction
+        ══════════════════════════════ -->
+        <section class="about-ind-hero section-reveal">
+            <div class="container">
+                <div class="about-ind-badge">Our Full Story</div>
+                <h1 class="about-ind-title">
+                    Built by makers who<br>
+                    refuse to settle for<br>
+                    <span class="serif-italic accent-text">ordinary.</span>
+                </h1>
+                <p class="about-ind-lead">Thryv Media is more than an agency. We are a collective of strategists, engineers, and designers who believe that the internet deserves better — and we prove it every day.</p>
+                <div class="about-ind-hero-ctas">
+                    <a href="contact.html" class="btn-solid">Work With Us</a>
+                    <a href="work.html" class="btn-ghost">See Our Work →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════
+             STORY BLOCKS — Two-column narrative
+        ══════════════════════════════ -->
+        <section class="story-section section-reveal">
+            <div class="container">
+
+                <div class="story-block">
+                    <div class="story-text">
+                        <div class="story-text-tag">Where It Started</div>
+                        <h2>Two developers. One bold idea.</h2>
+                        <p>In 2020, Thryv Media started as a freelance duo — two developers exhausted by agencies that delivered mediocre work at premium prices. We asked a simple question: what if a small team operated at the same quality standard as the world's leading product studios?</p>
+                        <p>The answer became Thryv Media — a boutique agency where craft genuinely comes first, and every project is treated as if it's our own business on the line.</p>
+                    </div>
+                    <div class="story-visual">
+                        <div class="story-visual-inner">
+                            <div class="story-visual-emoji">🚀</div>
+                            <div class="story-visual-num">20</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story-block reverse">
+                    <div class="story-text">
+                        <div class="story-text-tag">How We Grew</div>
+                        <h2>From 2 laptops to a global team.</h2>
+                        <p>By 2022, word spread. Our 100% satisfaction record attracted referrals. We grew carefully — never at the cost of quality — building a distributed team of specialists across 10+ countries who share our obsession for precision.</p>
+                        <p>Today we are 20+ strong, spanning design, development, strategy, and growth analytics. Every hire is evaluated not just on skill, but on their commitment to going beyond brief.</p>
+                    </div>
+                    <div class="story-visual">
+                        <div class="story-visual-inner">
+                            <div class="story-visual-emoji">🌍</div>
+                            <div class="story-visual-num">22</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story-block">
+                    <div class="story-text">
+                        <div class="story-text-tag">Where We're Going</div>
+                        <h2>Redefining what "premium" means online.</h2>
+                        <p>Our roadmap is focused: expand our SaaS engineering practice, build proprietary design systems for enterprise clients, and deepen support for post-launch growth — not just shipping sites, but owning outcomes.</p>
+                        <p>We want to be the agency that clients call when the stakes are highest. The one that makes them look extraordinary.</p>
+                    </div>
+                    <div class="story-visual">
+                        <div class="story-visual-inner">
+                            <div class="story-visual-emoji">🔮</div>
+                            <div class="story-visual-num">24</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════
+             EXPERTISE GRID
+        ══════════════════════════════ -->
+        <section class="expertise-section dark-section section-reveal">
+            <div class="container">
+                <div class="label-tag">WHAT WE DO BEST</div>
+                <h2 class="section-heading">Our areas of <span class="serif-italic">expertise</span></h2>
+                <div class="expertise-grid">
+                    <div class="expertise-card">
+                        <div class="expertise-icon">🎨</div>
+                        <h3>UI / UX Design</h3>
+                        <p>Human-centered interfaces that convert visitors into loyal users. We design systems, not screens.</p>
+                        <div class="expertise-tags">
+                            <span class="expertise-tag">Figma</span>
+                            <span class="expertise-tag">Design Systems</span>
+                            <span class="expertise-tag">Prototyping</span>
+                        </div>
+                    </div>
+                    <div class="expertise-card">
+                        <div class="expertise-icon">⚡</div>
+                        <h3>Web Development</h3>
+                        <p>Blazing-fast, accessible websites coded with clean, scalable architecture optimized for SEO.</p>
+                        <div class="expertise-tags">
+                            <span class="expertise-tag">React / Next.js</span>
+                            <span class="expertise-tag">HTML/CSS/JS</span>
+                            <span class="expertise-tag">WordPress</span>
+                        </div>
+                    </div>
+                    <div class="expertise-card">
+                        <div class="expertise-icon">📱</div>
+                        <h3>App Development</h3>
+                        <p>Cross-platform mobile experiences that feel native on every device, built for performance.</p>
+                        <div class="expertise-tags">
+                            <span class="expertise-tag">React Native</span>
+                            <span class="expertise-tag">Flutter</span>
+                            <span class="expertise-tag">iOS & Android</span>
+                        </div>
+                    </div>
+                    <div class="expertise-card">
+                        <div class="expertise-icon">☁️</div>
+                        <h3>SaaS Platforms</h3>
+                        <p>End-to-end architecture for B2B SaaS — from auth systems to dashboards and billing integrations.</p>
+                        <div class="expertise-tags">
+                            <span class="expertise-tag">Node.js</span>
+                            <span class="expertise-tag">Supabase</span>
+                            <span class="expertise-tag">AWS</span>
+                        </div>
+                    </div>
+                    <div class="expertise-card">
+                        <div class="expertise-icon">📊</div>
+                        <h3>Growth & Analytics</h3>
+                        <p>Post-launch we track, test, and optimize. Real data turning good into extraordinary over time.</p>
+                        <div class="expertise-tags">
+                            <span class="expertise-tag">GA4</span>
+                            <span class="expertise-tag">Hotjar</span>
+                            <span class="expertise-tag">A/B Testing</span>
+                        </div>
+                    </div>
+                    <div class="expertise-card">
+                        <div class="expertise-icon">🔧</div>
+                        <h3>Technical Support</h3>
+                        <p>Ongoing maintenance, performance tuning, security audits, and feature updates — always available.</p>
+                        <div class="expertise-tags">
+                            <span class="expertise-tag">SLA Plans</span>
+                            <span class="expertise-tag">DevOps</span>
+                            <span class="expertise-tag">Monitoring</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════
+             WHY US — Features + Quote
+        ══════════════════════════════ -->
+        <section class="why-section dark-section section-reveal">
+            <div class="container">
+                <div class="label-tag">WHY THRYV MEDIA</div>
+                <h2 class="section-heading">The difference is in the <span class="serif-italic">details</span></h2>
+                <div class="why-grid">
+                    <div class="why-features">
+                        <div class="why-feature">
+                            <div class="why-icon-wrap">🏆</div>
+                            <div class="why-feature-text">
+                                <h3>Boutique Quality at Scale</h3>
+                                <p>Every project gets senior-level attention. No juniors handling critical deliverables without oversight. Ever.</p>
+                            </div>
+                        </div>
+                        <div class="why-feature">
+                            <div class="why-icon-wrap">🤝</div>
+                            <div class="why-feature-text">
+                                <h3>True Partnerships</h3>
+                                <p>We don't disappear after launch. We track results, suggest improvements, and stay invested in your long-term success.</p>
+                            </div>
+                        </div>
+                        <div class="why-feature">
+                            <div class="why-icon-wrap">⚙️</div>
+                            <div class="why-feature-text">
+                                <h3>Systems Thinking</h3>
+                                <p>We never design in isolation. Every decision — from color to architecture — serves your users and your business goals.</p>
+                            </div>
+                        </div>
+                        <div class="why-feature">
+                            <div class="why-icon-wrap">🔒</div>
+                            <div class="why-feature-text">
+                                <h3>Clean Code, No Lock-in</h3>
+                                <p>Your codebase is yours. We write readable, documented, transferable code with zero vendor lock-in policies.</p>
+                            </div>
+                        </div>
+                        <div class="why-feature">
+                            <div class="why-icon-wrap">⏱️</div>
+                            <div class="why-feature-text">
+                                <h3>We Deliver on Time</h3>
+                                <p>98% of our deliveries hit their deadline. We plan carefully, communicate constantly, and remove blockers early.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="why-right-quote">
+                            <div class="quote-mark">"</div>
+                            <blockquote>
+                                Working with Thryv Media felt like having an in-house product team — they owned every detail and delivered something we're genuinely proud of.
+                            </blockquote>
+                            <div class="quote-author">
+                                <div class="quote-avatar">JT</div>
+                                <div class="quote-meta">
+                                    <strong>James T.</strong>
+                                    <span>CEO, Apex FinTech</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════
+             CTA
+        ══════════════════════════════ -->
+        <section class="cta-band dark-section section-reveal">
+            <div class="container cta-band-inner">
+                <h2 class="section-heading">Let's build something <span class="serif-italic">great together.</span></h2>
+                <a href="contact.html" class="btn-solid">GET IN TOUCH</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer dark-section">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-col brand">
+                    <div class="footer-logo">
+                        <img src="assets/images/logo_brand.jpg" alt="Thryv Media Logo" class="footer-logo-brand">
+                    </div>
+                    <p>Elevating brands through technology.</p>
+                </div>
+                <div class="footer-col links">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="work.html">Work</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col links">
+                    <h4>Socials</h4>
+                    <ul>
+                        <li><a href="#">LinkedIn</a></li>
+                        <li><a href="#">Twitter/X</a></li>
+                        <li><a href="#">Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="big-footer-text">THRYV MEDIA</div>
+                <div class="copyright">
+                    <p>&copy; 2026 Thryv Media. All rights reserved.</p>
+                    <p>Design inspired by <span class="serif-italic">excellence</span></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Work | Thryv Media</title>
+    <meta name="description" content="Browse Thryv Media's portfolio of premium websites, web apps, mobile applications, and brand strategy projects.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="cursor-dot" class="cursor-dot"></div>
+
+    <nav class="navbar dark-nav" id="navbar">
+        <div class="logo">
+            <a href="index.html"><img src="assets/images/logo_brand.jpg" alt="Thryv Media Logo" class="nav-logo-brand"></a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="hover-link">HOME</a></li>
+            <li><a href="about.html" class="hover-link">ABOUT US</a></li>
+            <li><a href="services.html" class="hover-link">SERVICES</a></li>
+            <li><a href="work.html" class="hover-link active-link">OUR WORK</a></li>
+        </ul>
+        <a href="contact.html" class="btn-outline">CONTACT US</a>
+        <div class="burger" id="burger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+    <!-- Navigation Overlay for mobile -->
+    <div class="nav-overlay" id="nav-overlay">
+        <ul class="overlay-links">
+            <li><a href="index.html" class="nav-item">Home</a></li>
+            <li><a href="about.html" class="nav-item">About Us</a></li>
+            <li><a href="services.html" class="nav-item">Services</a></li>
+            <li><a href="work.html" class="nav-item">Our Work</a></li>
+            <li><a href="contact.html" class="nav-item">Contact Us</a></li>
+        </ul>
+    </div>
+
+    <main>
+        <!-- Page Hero -->
+        <section class="page-hero dark-section section-reveal">
+            <div class="container">
+                <div class="label-tag">PORTFOLIO</div>
+                <h1 class="hero-title">Selected <span class="serif-italic">Works</span></h1>
+                <p class="hero-subtitle">A showcase of the brands we've built, the platforms we've launched, and the problems we've solved through thoughtful design and engineering.</p>
+            </div>
+        </section>
+
+        <!-- Portfolio Filter -->
+        <section class="portfolio-filter-section dark-section">
+            <div class="container">
+                <div class="filter-tabs" id="filter-tabs">
+                    <button class="filter-btn active" data-filter="all">All Work</button>
+                    <button class="filter-btn" data-filter="web">Web Dev</button>
+                    <button class="filter-btn" data-filter="mobile">Mobile App</button>
+                    <button class="filter-btn" data-filter="brand">Brand</button>
+                    <button class="filter-btn" data-filter="saas">SaaS</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Grid -->
+        <section class="portfolio light-section section-reveal">
+            <div class="container">
+                <div class="portfolio-grid" id="portfolio-grid">
+
+                    <div class="portfolio-card" data-category="web">
+                        <div class="card-image-wrapper">
+                            <div class="card-image card-image-santosh">
+                                <div class="santosh-card-overlay-badge">
+                                    <div class="santosh-badge-brand">
+                                        <span class="santosh-badge-icon">👑</span>
+                                        <div class="santosh-badge-text">
+                                            <span class="santosh-badge-title">Santosh Jewellers</span>
+                                            <span class="santosh-badge-url">santoshjwellers.com</span>
+                                        </div>
+                                    </div>
+                                    <span class="santosh-live-pill">Live Site ↗</span>
+                                </div>
+                            </div>
+                            <div class="card-overlay">
+                                <a href="https://santoshjwellers.com" target="_blank" rel="noopener" class="card-cta">Visit Live Site ↗</a>
+                            </div>
+                        </div>
+                        <div class="card-meta">
+                            <div class="tags"><span>E-Commerce &amp; Luxury Brand</span></div>
+                            <h3 class="card-title">Santosh Jewellers</h3>
+                            <p class="card-desc">An exquisite e-commerce storefront crafted for fine gold &amp; diamond jewelry. Features bespoke catalog display, real-time gold rates, and a high-converting online buying experience.</p>
+                            <a href="https://santoshjwellers.com" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.6rem; font-size: 0.85rem; font-weight: 700; color: var(--accent-color); text-decoration: none;">santoshjwellers.com ↗</a>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-card" data-category="web">
+                        <div class="card-image-wrapper">
+                            <div class="card-image" style="background: linear-gradient(135deg, #fce2de, #f9b4ab);"></div>
+                            <div class="card-overlay">
+                                <a href="contact.html" class="card-cta">View Case Study →</a>
+                            </div>
+                        </div>
+                        <div class="card-meta">
+                            <div class="tags"><span>Web App Development</span></div>
+                            <h3 class="card-title">E-Commerce Platform</h3>
+                            <p class="card-desc">A fully custom Shopify storefront with advanced inventory, analytics, and a conversion rate 3× the industry average.</p>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-card" data-category="mobile">
+                        <div class="card-image-wrapper">
+                            <div class="card-image" style="background: linear-gradient(135deg, #e2f0fc, #a8d4f5);"></div>
+                            <div class="card-overlay">
+                                <a href="contact.html" class="card-cta">View Case Study →</a>
+                            </div>
+                        </div>
+                        <div class="card-meta">
+                            <div class="tags"><span>Mobile App Development</span></div>
+                            <h3 class="card-title">FinTech Dashboard</h3>
+                            <p class="card-desc">A cross-platform React Native app for personal finance management with real-time data visualization and budgeting tools.</p>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-card" data-category="saas">
+                        <div class="card-image-wrapper">
+                            <div class="card-image" style="background: linear-gradient(135deg, #f2e2fc, #d4a8f5);"></div>
+                            <div class="card-overlay">
+                                <a href="contact.html" class="card-cta">View Case Study →</a>
+                            </div>
+                        </div>
+                        <div class="card-meta">
+                            <div class="tags"><span>Website Design &amp; Dev</span></div>
+                            <h3 class="card-title">SaaS Landing Page</h3>
+                            <p class="card-desc">A high-converting SaaS marketing site with animated hero section, pricing tiers, and integrated demo booking form.</p>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-card" data-category="brand">
+                        <div class="card-image-wrapper">
+                            <div class="card-image bg-logo" style="background-image: url('assets/images/logo_icon.jpg');"></div>
+                            <div class="card-overlay">
+                                <a href="contact.html" class="card-cta">View Case Study →</a>
+                            </div>
+                        </div>
+                        <div class="card-meta">
+                            <div class="tags"><span>Brand Strategy</span></div>
+                            <h3 class="card-title">Thryv Media Platform</h3>
+                            <p class="card-desc">Complete brand identity, design system, and digital presence built from the ground up for our own agency launch.</p>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-card" data-category="web">
+                        <div class="card-image-wrapper">
+                            <div class="card-image" style="background: linear-gradient(135deg, #d4f5e2, #a8e6c5);"></div>
+                            <div class="card-overlay">
+                                <a href="contact.html" class="card-cta">View Case Study →</a>
+                            </div>
+                        </div>
+                        <div class="card-meta">
+                            <div class="tags"><span>Web Development</span></div>
+                            <h3 class="card-title">Healthcare Portal</h3>
+                            <p class="card-desc">A patient management portal with appointment scheduling, telemedicine integration, and HIPAA-compliant data handling.</p>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-card" data-category="saas">
+                        <div class="card-image-wrapper">
+                            <div class="card-image" style="background: linear-gradient(135deg, #fdf4d4, #f5e4a8);"></div>
+                            <div class="card-overlay">
+                                <a href="contact.html" class="card-cta">View Case Study →</a>
+                            </div>
+                        </div>
+                        <div class="card-meta">
+                            <div class="tags"><span>SaaS Architecture</span></div>
+                            <h3 class="card-title">Project Management Tool</h3>
+                            <p class="card-desc">A multi-tenant SaaS platform with real-time collaboration, Kanban boards, and advanced reporting for distributed teams.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Band -->
+        <section class="cta-band dark-section section-reveal">
+            <div class="container cta-band-inner">
+                <h2 class="section-heading">Have a project in <span class="serif-italic">mind?</span></h2>
+                <a href="contact.html" class="btn-solid">LET'S TALK</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer dark-section">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-col brand">
+                    <div class="footer-logo">
+                        <img src="assets/images/logo_brand.jpg" alt="Thryv Media Logo" class="footer-logo-brand">
+                    </div>
+                    <p>Elevating brands through technology.</p>
+                </div>
+                <div class="footer-col links">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="work.html">Work</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col links">
+                    <h4>Socials</h4>
+                    <ul>
+                        <li><a href="#">LinkedIn</a></li>
+                        <li><a href="#">Twitter/X</a></li>
+                        <li><a href="#">Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="big-footer-text">THRYV MEDIA</div>
+                <div class="copyright">
+                    <p>&copy; 2026 Thryv Media. All rights reserved.</p>
+                    <p>Design inspired by <span class="serif-italic">excellence</span></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
