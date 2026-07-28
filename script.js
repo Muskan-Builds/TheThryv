@@ -81,38 +81,41 @@ document.addEventListener('DOMContentLoaded', () => {
     const navItems = document.querySelectorAll('.nav-item');
     
     if (burger && navOverlay) {
-        burger.addEventListener('click', () => {
-            burger.classList.toggle('toggle');
-            navOverlay.classList.toggle('active');
+        const toggleMenu = (show) => {
+            const isOpen = show !== undefined ? show : !navOverlay.classList.contains('active');
+            burger.classList.toggle('toggle', isOpen);
+            navOverlay.classList.toggle('active', isOpen);
+            document.body.classList.toggle('no-scroll', isOpen);
             
-            // Hamburger animation classes toggling
             const line1 = burger.querySelector('.line1');
             const line2 = burger.querySelector('.line2');
             const line3 = burger.querySelector('.line3');
             
-            if (burger.classList.contains('toggle')) {
-                line1.style.transform = 'rotate(-45deg) translate(-5px, 6px)';
-                line2.style.opacity = '0';
-                line3.style.transform = 'rotate(45deg) translate(-5px, -6px)';
-            } else {
-                line1.style.transform = 'none';
-                line2.style.opacity = '1';
-                line3.style.transform = 'none';
+            if (line1 && line2 && line3) {
+                if (isOpen) {
+                    line1.style.transform = 'rotate(-45deg) translate(-5px, 6px)';
+                    line2.style.opacity = '0';
+                    line3.style.transform = 'rotate(45deg) translate(-5px, -6px)';
+                } else {
+                    line1.style.transform = 'none';
+                    line2.style.opacity = '1';
+                    line3.style.transform = 'none';
+                }
             }
-        });
+        };
+
+        burger.addEventListener('click', () => toggleMenu());
 
         // Close overlay when clicking a link
         navItems.forEach(item => {
-            item.addEventListener('click', () => {
-                navOverlay.classList.remove('active');
-                burger.classList.remove('toggle');
-                const line1 = burger.querySelector('.line1');
-                const line2 = burger.querySelector('.line2');
-                const line3 = burger.querySelector('.line3');
-                line1.style.transform = 'none';
-                line2.style.opacity = '1';
-                line3.style.transform = 'none';
-            });
+            item.addEventListener('click', () => toggleMenu(false));
+        });
+
+        // Close menu if window is resized above mobile breakpoint (992px)
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 992 && navOverlay.classList.contains('active')) {
+                toggleMenu(false);
+            }
         });
     }
 

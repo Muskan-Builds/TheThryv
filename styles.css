@@ -48,6 +48,15 @@ body {
   cursor: none; /* Custom cursor */
 }
 
+body.no-scroll {
+  overflow: hidden !important;
+  touch-action: none;
+}
+
+a, button, .pill, .filter-btn, .faq-question, input, select, textarea, .card-cta, .btn-solid, .btn-outline {
+  cursor: pointer;
+}
+
 /* Custom Cursor */
 .cursor-dot {
   position: fixed;
@@ -155,7 +164,7 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 0.9rem;
   letter-spacing: 0.05em;
   border: none;
-  cursor: none;
+  cursor: pointer;
   transition: var(--trans-fast);
 }
 
@@ -264,8 +273,9 @@ h1, h2, h3, h4, h5, h6 {
 
 .burger {
   display: none;
-  cursor: none;
+  cursor: pointer;
   z-index: 101;
+  padding: 4px;
 }
 
 .burger div {
@@ -354,7 +364,7 @@ h1, h2, h3, h4, h5, h6 {
   justify-content: center;
   font-size: 1.5rem;
   z-index: 2;
-  cursor: none;
+  cursor: pointer;
   transition: transform var(--trans-fast);
 }
 
@@ -418,7 +428,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .portfolio-card {
-  cursor: none;
+  cursor: pointer;
 }
 
 .card-image-wrapper {
@@ -558,7 +568,7 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 1.125rem;
   padding: 0.5rem 0;
   transition: var(--trans-fast);
-  cursor: none;
+  cursor: text;
 }
 
 .form-group input:focus,
@@ -629,12 +639,14 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .big-footer-text {
-  font-size: clamp(4rem, 15vw, 15rem);
+  font-size: clamp(2.2rem, 11vw, 12rem);
   font-weight: 800;
   letter-spacing: -0.05em;
-  line-height: 0.8;
+  line-height: 0.85;
   margin-bottom: 3rem;
   color: rgba(255,255,255,0.03);
+  word-break: break-word;
+  overflow-wrap: break-word;
 }
 
 .copyright {
@@ -665,13 +677,17 @@ h1, h2, h3, h4, h5, h6 {
   left: 0;
   width: 100%;
   height: 100vh;
+  height: 100dvh;
   background-color: var(--dark-bg);
   z-index: 99;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   transform: translateY(-100%);
   transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+  overflow-y: auto;
+  padding: 5rem 1.5rem 2rem;
 }
 
 .nav-overlay.active {
@@ -681,51 +697,28 @@ h1, h2, h3, h4, h5, h6 {
 .overlay-links {
   list-style: none;
   text-align: center;
+  margin: auto 0;
+  padding: 0;
 }
 
 .overlay-links li {
-  margin: 2rem 0;
+  margin: 1.25rem 0;
 }
 
 .overlay-links a {
-  font-size: 3rem;
+  font-size: clamp(1.75rem, 6vw, 2.75rem);
   font-weight: 700;
   color: var(--dark-text);
   text-decoration: none;
   letter-spacing: -0.02em;
+  transition: color var(--trans-fast);
 }
 
-/* Responsive */
-@media screen and (max-width: 1024px) {
-  .intro-grid {
-    grid-template-columns: 1fr;
-  }
+.overlay-links a:hover {
+  color: var(--accent-color);
 }
 
-@media screen and (max-width: 768px) {
-  .nav-links, .navbar .btn-outline {
-    display: none;
-  }
-  
-  .burger {
-    display: block;
-  }
-  
-  .portfolio-grid {
-    grid-template-columns: 1fr;
-  }
-  
-  .contact-grid {
-    grid-template-columns: 1fr;
-    gap: 3rem;
-  }
-  
-  .copyright {
-    flex-direction: column;
-    gap: 1rem;
-    align-items: center;
-  }
-}
+/* Responsive layout styles unified at end of stylesheet */
 
 /* =====================================================
    MULTI-PAGE ADDITIONS
@@ -1079,21 +1072,7 @@ h1, h2, h3, h4, h5, h6 {
 .faq-answer.open { max-height: 300px; padding-bottom: 1.5rem; }
 .faq-answer p { color: var(--light-text-muted); line-height: 1.8; font-size: 1rem; }
 
-/* Responsive – new additions */
-@media screen and (max-width: 1024px) {
-  .service-cards-grid { grid-template-columns: repeat(2, 1fr); }
-  .stat-item { padding: 1.5rem 2.5rem; }
-}
-
-@media screen and (max-width: 768px) {
-  .service-cards-grid { grid-template-columns: 1fr; }
-  .hero-scroll-indicator { display: none; }
-  .cta-band-inner { flex-direction: column; text-align: center; }
-  .contact-page-grid { grid-template-columns: 1fr; gap: 3rem; }
-  .stat-divider { display: none; }
-  .stats-grid { justify-content: flex-start; }
-  .stat-item { text-align: left; padding: 1.25rem 0; min-width: 50%; }
-}
+/* FAQ styles complete */
 
 
 /* =====================================================
@@ -1536,44 +1515,6 @@ h1, h2, h3, h4, h5, h6 {
   100% { transform: translateX(-50%); }
 }
 
-/* ── About Page Responsive ──────────────────── */
-@media screen and (max-width: 1024px) {
-  .team-grid { grid-template-columns: repeat(2, 1fr); }
-  .values-grid { grid-template-columns: repeat(2, 1fr); }
-  .value-card:nth-child(3n) { border-right: 1px solid var(--light-bg-alt); }
-  .value-card:nth-child(2n) { border-right: none; }
-  .value-card:nth-child(n+5) { border-bottom: none; }
-  .value-card:nth-child(n+4):nth-child(-n+4) { border-bottom: 1px solid var(--light-bg-alt); }
-  .about-hero-inner { grid-template-columns: 1fr; gap: 2rem; }
-  .about-hero-title { font-size: clamp(2.5rem, 7vw, 4.5rem); }
-}
-
-@media screen and (max-width: 768px) {
-  .team-grid { grid-template-columns: 1fr; }
-  .values-grid { grid-template-columns: 1fr; }
-  .value-card { border-right: none; border-bottom: 1px solid var(--light-bg-alt); }
-  .value-card:last-child { border-bottom: none; }
-  .mission-grid { flex-direction: column; }
-  .mission-card:first-child { border-right: 1px solid var(--light-bg-alt); border-radius: 24px 24px 0 0; border-bottom: none; }
-  .mission-card:last-child { border-radius: 0 0 24px 24px; }
-  .mission-divider { display: none; }
-  /* Timeline mobile */
-  .timeline::before { left: 16px; }
-  .timeline-item,
-  .timeline-item.left,
-  .timeline-item.right {
-    width: 100%;
-    margin-left: 0;
-    padding-left: 44px;
-    padding-right: 0;
-    justify-content: flex-start;
-  }
-  .timeline-item.left .timeline-dot,
-  .timeline-item.right .timeline-dot { left: 9px; right: auto; }
-  .about-hero-img-strip { height: 220px; }
-}
-
-
 /* ── Santosh Jewellers Luxury Card Cover ───────── */
 .card-image-santosh {
   background-image: url('assets/images/santosh_jewellers_cover_v2.png');
@@ -1652,5 +1593,372 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: 0 4px 14px rgba(115, 175, 25, 0.4);
 }
 
+/* =====================================================
+   COMPREHENSIVE RESPONSIVE DESIGN SYSTEM
+   ===================================================== */
 
+/* ── 1. Desktop & Large Laptops (max-width: 1200px) ── */
+@media screen and (max-width: 1200px) {
+  .process-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
 
+/* ── 2. Tablets & Small Laptops (max-width: 992px) ── */
+@media screen and (max-width: 992px) {
+  /* Navigation */
+  .nav-links, .navbar .btn-outline {
+    display: none;
+  }
+  
+  .burger {
+    display: block;
+  }
+
+  /* Section Spacing */
+  .dark-section, .light-section {
+    padding: 5rem 0;
+  }
+
+  /* Homepage & General Grids */
+  .intro-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .about-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .about-hero-title {
+    font-size: clamp(2.5rem, 6.5vw, 4.5rem);
+  }
+
+  .about-hero-stats-box {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .service-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .expertise-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .why-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .why-right-quote {
+    position: static;
+    padding: 2.5rem;
+  }
+
+  .contact-grid, .contact-page-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .cta-band-inner {
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+    gap: 2rem;
+  }
+  
+  .cta-band-inner .section-heading {
+    margin-bottom: 0;
+  }
+
+  /* Adjust hero paddings on tablet */
+  .about-hero {
+    padding-top: calc(var(--nav-height) + 3rem);
+    padding-bottom: 4rem;
+  }
+
+  .contact-page {
+    padding-top: calc(var(--nav-height) + 2rem);
+    padding-bottom: 5rem;
+  }
+
+  /* Navbar padding on tablet */
+  .navbar {
+    padding: 0 3%;
+  }
+
+  /* Mission card padding on tablet */
+  .mission-card {
+    padding: 2.5rem 2rem;
+  }
+
+  /* Footer top margin reduced */
+  .footer-top {
+    margin-bottom: 4rem;
+  }
+
+  /* Process grid 2-col on tablet */
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ── 3. Tablets Portrait & Large Mobile (max-width: 768px) ── */
+@media screen and (max-width: 768px) {
+  /* Section Spacing */
+  .dark-section, .light-section {
+    padding: 3.5rem 0;
+  }
+
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .expertise-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .value-card {
+    padding: 2.5rem 1.75rem;
+  }
+
+  .mission-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .stat-divider {
+    display: none;
+  }
+
+  .stats-grid {
+    justify-content: flex-start;
+  }
+
+  .stat-item {
+    text-align: left;
+    padding: 1.25rem 0;
+    min-width: 50%;
+  }
+
+  .hero-scroll-indicator {
+    display: none;
+  }
+
+  .copyright {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* Timeline Mobile */
+  .timeline::before {
+    left: 16px;
+  }
+
+  .timeline-item,
+  .timeline-item.left,
+  .timeline-item.right {
+    width: 100%;
+    margin-left: 0;
+    padding-left: 44px;
+    padding-right: 0;
+    justify-content: flex-start;
+  }
+
+  .timeline-item.left .timeline-dot,
+  .timeline-item.right .timeline-dot {
+    left: 9px;
+    right: auto;
+  }
+
+  .page-hero {
+    padding-top: calc(var(--nav-height) + 2rem);
+    padding-bottom: 3.5rem;
+  }
+}
+
+/* ── 4. Mobile Phones (max-width: 576px) ── */
+@media screen and (max-width: 576px) {
+  .container {
+    padding: 0 1.25rem;
+  }
+
+  /* Navbar padding tighter on mobile */
+  .navbar {
+    padding: 0 1.25rem;
+  }
+
+  /* Hero min-height relaxed on phone so content isn't squished */
+  .hero {
+    min-height: auto;
+    padding-top: calc(var(--nav-height) + 2.5rem);
+    padding-bottom: 3rem;
+  }
+
+  /* Portfolio header stacks on mobile */
+  .portfolio-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  /* Footer top bottom margin compressed */
+  .footer-top {
+    margin-bottom: 3rem;
+  }
+
+  /* section-heading font scale tighter on phones */
+  .section-heading {
+    font-size: clamp(1.8rem, 7vw, 3rem);
+  }
+
+  .hero-title {
+    font-size: clamp(2.2rem, 8vw, 4rem);
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+
+  .process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-hero-stats-box {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 1.25rem;
+    gap: 1rem;
+  }
+
+  .hero-stat-num {
+    font-size: 1.75rem;
+  }
+
+  .hero-stat-lbl {
+    font-size: 0.7rem;
+  }
+
+  .service-pills {
+    gap: 0.75rem;
+  }
+
+  .pill {
+    padding: 0.6rem 1.25rem;
+    font-size: 0.875rem;
+  }
+
+  .filter-tabs {
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .filter-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+  }
+
+  .santosh-card-overlay-badge {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+  }
+
+  .santosh-live-pill {
+    align-self: flex-start;
+  }
+
+  .social-links-contact {
+    justify-content: flex-start;
+  }
+
+  .hero-ctas, .about-hero-ctas, .about-ind-hero-ctas {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .btn-solid, .btn-outline {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+}
+
+/* ── 5. Small Mobile Devices (max-width: 375px) ── */
+@media screen and (max-width: 375px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  .about-hero-stats-box {
+    grid-template-columns: 1fr;
+  }
+
+  .mission-card {
+    padding: 2rem 1.25rem;
+  }
+
+  .card-title {
+    font-size: 1.35rem;
+  }
+}
+
+/* ── Touch Device Improvements ── */
+@media (hover: none) and (pointer: coarse) {
+  /* Use system cursor on touch devices */
+  body {
+    cursor: auto;
+  }
+
+  /* Always show card overlays on touch */
+  .card-overlay {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.25);
+  }
+
+  /* Ensure tap-target minimum size */
+  .filter-btn,
+  .faq-question,
+  .btn-solid,
+  .btn-outline,
+  .btn-ghost,
+  .social-pill,
+  .team-link-pill {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
