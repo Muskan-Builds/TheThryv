@@ -2,25 +2,27 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Custom Cursor Logic
     const cursorDot = document.getElementById('cursor-dot');
-    
-    // Check if device supports hover (ignore touch devices for custom cursor)
     const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-    
+
     if (!isTouchDevice && cursorDot) {
         document.addEventListener('mousemove', (e) => {
             cursorDot.style.left = e.clientX + 'px';
             cursorDot.style.top = e.clientY + 'px';
+            cursorDot.style.display = 'block';
         });
 
-        // Add hover effect for links and buttons
-        const interactables = document.querySelectorAll('a, button, .pill, input, textarea');
-        interactables.forEach(el => {
-            el.addEventListener('mouseenter', () => cursorDot.classList.add('hover-active'));
-            el.addEventListener('mouseleave', () => cursorDot.classList.remove('hover-active'));
+        // Global event delegation for hover-active across body and open modals
+        document.addEventListener('mouseover', (e) => {
+            const interactable = e.target.closest('a, button, .pill, .filter-btn, .category-folder-card, .modal-close-btn, .modal-project-card, .placeholder-add-card, input, select, textarea');
+            if (interactable) {
+                cursorDot.classList.add('hover-active');
+            } else {
+                cursorDot.classList.remove('hover-active');
+            }
         });
     } else {
-        if(cursorDot) cursorDot.style.display = 'none';
-        document.body.style.cursor = 'auto'; // Revert back to default cursor for touch
+        if (cursorDot) cursorDot.style.display = 'none';
+        document.body.style.cursor = 'auto';
     }
 
     // Sticky Navbar & Theme switching on scroll
@@ -74,6 +76,44 @@ document.addEventListener('DOMContentLoaded', () => {
     revealElements.forEach(el => {
         revealOnScroll.observe(el);
     });
+
+    // ── Running Stat Counter Animation ─────────────────────
+    const counters = document.querySelectorAll('.stat-counter');
+    if (counters.length > 0) {
+        const counterObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = parseInt(counter.getAttribute('data-target'), 10) || 0;
+                    const prefix = counter.getAttribute('data-prefix') || '';
+                    const suffix = counter.getAttribute('data-suffix') || '';
+                    const duration = 2000; // 2 seconds counting animation
+                    const startTime = performance.now();
+
+                    const animateCounter = (currentTime) => {
+                        const elapsed = currentTime - startTime;
+                        const progress = Math.min(elapsed / duration, 1);
+                        // Smooth cubic deceleration easing
+                        const easeOut = 1 - Math.pow(1 - progress, 3);
+                        const currentVal = Math.floor(easeOut * target);
+
+                        counter.textContent = prefix + currentVal + suffix;
+
+                        if (progress < 1) {
+                            requestAnimationFrame(animateCounter);
+                        } else {
+                            counter.textContent = prefix + target + suffix;
+                        }
+                    };
+
+                    requestAnimationFrame(animateCounter);
+                    observer.unobserve(counter);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        counters.forEach(counter => counterObserver.observe(counter));
+    }
 
     // Mobile Navigation Toggle
     const burger = document.getElementById('burger');
@@ -143,29 +183,56 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // ── Portfolio Filter (work.html) ────────────────────
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const portfolioCards = document.querySelectorAll('.portfolio-card[data-category]');
+    // ── Category Folder Modals (work.html) ────────────────
+    const folderCards = document.querySelectorAll('.category-folder-card[data-open-modal]');
+    const closeBtns = document.querySelectorAll('[data-close-modal]');
+    const modals = document.querySelectorAll('.category-modal');
 
-    if (filterBtns.length && portfolioCards.length) {
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                // Update active button
-                filterBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-
-                const filter = btn.dataset.filter;
-
-                portfolioCards.forEach(card => {
-                    if (filter === 'all' || card.dataset.category === filter) {
-                        card.classList.remove('hidden');
-                    } else {
-                        card.classList.add('hidden');
-                    }
-                });
-            });
-        });
+    function openModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (!modal) return;
+        modal.classList.add('active');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
     }
+
+    function closeModal(modal) {
+        if (!modal) return;
+        modal.classList.remove('active');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    folderCards.forEach(card => {
+        card.addEventListener('click', () => {
+            const modalId = card.getAttribute('data-open-modal');
+            openModal(modalId);
+        });
+    });
+
+    closeBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const modal = btn.closest('.category-modal');
+            closeModal(modal);
+        });
+    });
+
+    modals.forEach(modal => {
+        modal.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal-backdrop') || e.target.classList.contains('category-modal')) {
+                closeModal(modal);
+            }
+        });
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            const activeModal = document.querySelector('.category-modal.active');
+            if (activeModal) closeModal(activeModal);
+        }
+    });
+
 
     // ── FAQ Accordion (contact.html) ───────────────────
     const faqQuestions = document.querySelectorAll('.faq-question');

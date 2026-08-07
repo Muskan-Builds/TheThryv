@@ -52,137 +52,759 @@
             </div>
         </section>
 
-        <!-- Portfolio Filter -->
-        <section class="portfolio-filter-section dark-section">
+        <!-- Portfolio Category Folders Intro -->
+        <section class="category-folders-hero dark-section section-reveal">
             <div class="container">
-                <div class="filter-tabs" id="filter-tabs">
-                    <button class="filter-btn active" data-filter="all">All Work</button>
-                    <button class="filter-btn" data-filter="web">Web Dev</button>
-                    <button class="filter-btn" data-filter="mobile">Mobile App</button>
-                    <button class="filter-btn" data-filter="brand">Brand</button>
-                    <button class="filter-btn" data-filter="saas">SaaS</button>
+                <div class="category-intro-box">
+                    <h2 class="section-heading">Browse Work by <span class="serif-italic">Category Folder</span></h2>
+                    <p class="category-hero-desc">Click any category folder card below to open and explore the websites built inside that collection.</p>
                 </div>
             </div>
         </section>
 
-        <!-- Portfolio Grid -->
-        <section class="portfolio light-section section-reveal">
+        <!-- Category Folder Cards Grid -->
+        <section class="portfolio-categories-section light-section section-reveal">
             <div class="container">
-                <div class="portfolio-grid" id="portfolio-grid">
+                <div class="category-cards-grid">
 
-                    <div class="portfolio-card" data-category="web">
-                        <div class="card-image-wrapper">
-                            <div class="card-image card-image-santosh">
-                                <div class="santosh-card-overlay-badge">
-                                    <div class="santosh-badge-brand">
-                                        <span class="santosh-badge-icon">👑</span>
-                                        <div class="santosh-badge-text">
-                                            <span class="santosh-badge-title">Santosh Jewellers</span>
-                                            <span class="santosh-badge-url">santoshjwellers.com</span>
+                    <!-- 1. INFORMATIONAL WEBSITES FOLDER CARD -->
+                    <div class="category-folder-card" data-open-modal="modal-informational">
+                        <div class="folder-card-top">
+                            <div class="folder-icon-wrapper icon-teal">
+                                <span class="folder-emoji">🏛️</span>
+                            </div>
+                            <span class="folder-count-pill">5 Sites</span>
+                        </div>
+                        <div class="folder-card-body">
+                            <h3 class="folder-title">Informational Websites</h3>
+                            <p class="folder-desc">ClearCatNet, P.R. Group, IIDM Lucknow, ISVP Foundation &amp; Pandit Ji Vedic Pujan.</p>
+                        </div>
+                        <div class="folder-card-footer">
+                            <span class="folder-open-cta">Open Collection 📂 →</span>
+                        </div>
+                    </div>
+
+                    <!-- 2. E-COMMERCE WEBSITES FOLDER CARD -->
+                    <div class="category-folder-card" data-open-modal="modal-ecommerce">
+                        <div class="folder-card-top">
+                            <div class="folder-icon-wrapper icon-gold">
+                                <span class="folder-emoji">🛒</span>
+                            </div>
+                            <span class="folder-count-pill">5 Stores</span>
+                        </div>
+                        <div class="folder-card-body">
+                            <h3 class="folder-title">E-Commerce Websites</h3>
+                            <p class="folder-desc">Amaara Botanicals, Bunka Studio, Regale Home Living, Hastyakala &amp; Santosh Jewellers.</p>
+                        </div>
+                        <div class="folder-card-footer">
+                            <span class="folder-open-cta">Open Collection 📂 →</span>
+                        </div>
+                    </div>
+
+                    <!-- 3. PORTFOLIO WEBSITES FOLDER CARD -->
+                    <div class="category-folder-card" data-open-modal="modal-portfolio">
+                        <div class="folder-card-top">
+                            <div class="folder-icon-wrapper icon-purple">
+                                <span class="folder-emoji">🎨</span>
+                            </div>
+                            <span class="folder-count-pill">1 Portfolio</span>
+                        </div>
+                        <div class="folder-card-body">
+                            <h3 class="folder-title">Portfolio Websites</h3>
+                            <p class="folder-desc">Elena Vance Studio interior architecture portfolio &amp; creative studio showcases.</p>
+                        </div>
+                        <div class="folder-card-footer">
+                            <span class="folder-open-cta">Open Collection 📂 →</span>
+                        </div>
+                    </div>
+
+                    <!-- 4. DYNAMIC WEBSITES FOLDER CARD -->
+                    <div class="category-folder-card" data-open-modal="modal-dynamic">
+                        <div class="folder-card-top">
+                            <div class="folder-icon-wrapper icon-blue">
+                                <span class="folder-emoji">⚡</span>
+                            </div>
+                            <span class="folder-count-pill">3 Dynamic Sites</span>
+                        </div>
+                        <div class="folder-card-body">
+                            <h3 class="folder-title">Dynamic Websites</h3>
+                            <p class="folder-desc">The Fortune Pathway, Learnees Engine, and The Awadh Punch.</p>
+                        </div>
+                        <div class="folder-card-footer">
+                            <span class="folder-open-cta">Open Collection 📂 →</span>
+                        </div>
+                    </div>
+
+                    <!-- 5. COMPANY'S PERSONAL MLM DASHBOARDS FOLDER CARD -->
+                    <div class="category-folder-card" data-open-modal="modal-mlm">
+                        <div class="folder-card-top">
+                            <div class="folder-icon-wrapper icon-green">
+                                <span class="folder-emoji">📊</span>
+                            </div>
+                            <span class="folder-count-pill">1 System</span>
+                        </div>
+                        <div class="folder-card-body">
+                            <h3 class="folder-title">Company's Personal MLM Dashboards</h3>
+                            <p class="folder-desc">Nexus Enterprise MLM downline tree visualizer &amp; commission management dashboard.</p>
+                        </div>
+                        <div class="folder-card-footer">
+                            <span class="folder-open-cta">Open Collection 📂 →</span>
+                        </div>
+                    </div>
+
+                    <!-- 6. COMPANY DASHBOARDS FOLDER CARD -->
+                    <div class="category-folder-card" data-open-modal="modal-company-dashboards">
+                        <div class="folder-card-top">
+                            <div class="folder-icon-wrapper icon-slate">
+                                <span class="folder-emoji">💼</span>
+                            </div>
+                            <span class="folder-count-pill">2 Portals</span>
+                        </div>
+                        <div class="folder-card-body">
+                            <h3 class="folder-title">Company Dashboards</h3>
+                            <p class="folder-desc">RHC World Enterprise Sign-In Portal &amp; Thryv Operations Management Console.</p>
+                        </div>
+                        <div class="folder-card-footer">
+                            <span class="folder-open-cta">Open Collection 📂 →</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ════════════════════════════════════════════════════════
+             CATEGORY MODALS (DISPLAYING ALL USER WEBSITES)
+        ════════════════════════════════════════════════════════ -->
+
+        <!-- 1. INFORMATIONAL WEBSITES MODAL -->
+        <div class="category-modal" id="modal-informational" aria-hidden="true">
+            <div class="modal-backdrop"></div>
+            <div class="modal-container">
+                <div class="modal-header">
+                    <div class="modal-header-title">
+                        <span class="modal-icon">🏛️</span>
+                        <div>
+                            <h2>Informational Websites Collection</h2>
+                            <p>Corporate, educational, medical, and institutional guidance sites</p>
+                        </div>
+                    </div>
+                    <button class="modal-close-btn" data-close-modal aria-label="Close modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="user-site-notice">
+                        ✅ <strong>5 Websites Organized:</strong> ClearCatNet, Pandit Ji Vedic Pujan, P.R. Group, IIDM Lucknow, and ISVP Foundation.
+                    </div>
+                    <div class="modal-projects-grid">
+
+                        <!-- 1. ClearCatNet -->
+                        <div class="portfolio-card modal-project-card">
+                            <div class="card-image-wrapper">
+                                <div class="card-image card-image-clearcat">
+                                    <div class="santosh-card-overlay-badge">
+                                        <div class="santosh-badge-brand">
+                                            <span class="santosh-badge-icon">💻</span>
+                                            <div class="santosh-badge-text">
+                                                <span class="santosh-badge-title">CLEARCATNET</span>
+                                                <span class="santosh-badge-url">clearcatnet.com</span>
+                                            </div>
                                         </div>
+                                        <span class="santosh-live-pill">Live Site ↗</span>
                                     </div>
-                                    <span class="santosh-live-pill">Live Site ↗</span>
+                                </div>
+                                <div class="card-overlay">
+                                    <a href="https://www.clearcatnet.com/" target="_blank" rel="noopener" class="card-cta">Visit Website ↗</a>
                                 </div>
                             </div>
-                            <div class="card-overlay">
-                                <a href="https://santoshjwellers.com" target="_blank" rel="noopener" class="card-cta">Visit Live Site ↗</a>
+                            <div class="card-meta">
+                                <div class="tags"><span>Education &amp; IT Certification</span></div>
+                                <h3 class="card-title">CLEARCATNET IT Exam Hub</h3>
+                                <p class="card-desc">IT Certification practice questions, study resources, and exam preparation portal for tech professionals.</p>
+                                <div class="project-stat-strip">
+                                    <a href="https://www.clearcatnet.com/" target="_blank" rel="noopener" style="font-weight:700; color:var(--accent-color); text-decoration:none;">clearcatnet.com ↗</a>
+                                </div>
                             </div>
                         </div>
-                        <div class="card-meta">
-                            <div class="tags"><span>E-Commerce &amp; Fine Jewelry</span></div>
-                            <h3 class="card-title">Santosh Jewellers</h3>
-                            <p class="card-desc">An elegant e-commerce experience designed for gold &amp; diamond jewelry. Features live rate displays, smooth collection browsing, and an easy checkout process.</p>
-                            <a href="https://santoshjwellers.com" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.6rem; font-size: 0.85rem; font-weight: 700; color: var(--accent-color); text-decoration: none;">santoshjwellers.com ↗</a>
-                        </div>
-                    </div>
 
-                    <div class="portfolio-card" data-category="web">
-                        <div class="card-image-wrapper">
-                            <div class="card-image" style="background: linear-gradient(135deg, #fce2de, #f9b4ab);"></div>
-                            <div class="card-overlay">
-                                <a href="contact.html" class="card-cta">View Project Details →</a>
+                        <!-- 2. Pandit Ji Krishna Vedic Pujan -->
+                        <div class="portfolio-card modal-project-card">
+                            <div class="card-image-wrapper">
+                                <div class="card-image card-image-panditji">
+                                    <div class="santosh-card-overlay-badge">
+                                        <div class="santosh-badge-brand">
+                                            <span class="santosh-badge-icon">🪔</span>
+                                            <div class="santosh-badge-text">
+                                                <span class="santosh-badge-title">Pandit Ji Vedic Pujan</span>
+                                                <span class="santosh-badge-url">panditjivedicpujan.com</span>
+                                            </div>
+                                        </div>
+                                        <span class="santosh-live-pill">Live Site ↗</span>
+                                    </div>
+                                </div>
+                                <div class="card-overlay">
+                                    <a href="https://panditjivedicpujan.com/" target="_blank" rel="noopener" class="card-cta">Visit Website ↗</a>
+                                </div>
+                            </div>
+                            <div class="card-meta">
+                                <div class="tags"><span>Vedic Ceremony Services</span></div>
+                                <h3 class="card-title">Pandit Ji Krishna Vedic Pujan</h3>
+                                <p class="card-desc">Professional booking portal for Musical Phere, wedding ceremonies, and Vedic rituals with service catalog.</p>
+                                <div class="project-stat-strip">
+                                    <a href="https://panditjivedicpujan.com/" target="_blank" rel="noopener" style="font-weight:700; color:var(--accent-color); text-decoration:none;">panditjivedicpujan.com ↗</a>
+                                </div>
                             </div>
                         </div>
-                        <div class="card-meta">
-                            <div class="tags"><span>Online Store &amp; Web App</span></div>
-                            <h3 class="card-title">Custom E-Commerce Platform</h3>
-                            <p class="card-desc">A fast-loading online store built with custom inventory tracking, clean product cards, and simple payment checkout.</p>
-                        </div>
-                    </div>
 
-                    <div class="portfolio-card" data-category="mobile">
-                        <div class="card-image-wrapper">
-                            <div class="card-image" style="background: linear-gradient(135deg, #e2f0fc, #a8d4f5);"></div>
-                            <div class="card-overlay">
-                                <a href="contact.html" class="card-cta">View Project Details →</a>
+                        <!-- 3. P.R. Group of Companies -->
+                        <div class="portfolio-card modal-project-card">
+                            <div class="card-image-wrapper">
+                                <div class="card-image card-image-prgroup">
+                                    <div class="santosh-card-overlay-badge">
+                                        <div class="santosh-badge-brand">
+                                            <span class="santosh-badge-icon">🏢</span>
+                                            <div class="santosh-badge-text">
+                                                <span class="santosh-badge-title">P.R. Group of Companies</span>
+                                                <span class="santosh-badge-url">prgroup.org.in</span>
+                                            </div>
+                                        </div>
+                                        <span class="santosh-live-pill">Live Site ↗</span>
+                                    </div>
+                                </div>
+                                <div class="card-overlay">
+                                    <a href="https://prgroup.org.in/" target="_blank" rel="noopener" class="card-cta">Visit Website ↗</a>
+                                </div>
+                            </div>
+                            <div class="card-meta">
+                                <div class="tags"><span>Corporate Group Portal</span></div>
+                                <h3 class="card-title">P.R. Group Corporate Site</h3>
+                                <p class="card-desc">Official corporate portal showcasing group business verticals, company history, leadership, and industrial initiatives.</p>
+                                <div class="project-stat-strip">
+                                    <a href="https://prgroup.org.in/" target="_blank" rel="noopener" style="font-weight:700; color:var(--accent-color); text-decoration:none;">prgroup.org.in ↗</a>
+                                </div>
                             </div>
                         </div>
-                        <div class="card-meta">
-                            <div class="tags"><span>Mobile App</span></div>
-                            <h3 class="card-title">Finance &amp; Budgeting App</h3>
-                            <p class="card-desc">A lightweight mobile application that helps users track personal spending with simple charts and budget alerts.</p>
-                        </div>
-                    </div>
 
-                    <div class="portfolio-card" data-category="saas">
-                        <div class="card-image-wrapper">
-                            <div class="card-image" style="background: linear-gradient(135deg, #f2e2fc, #d4a8f5);"></div>
-                            <div class="card-overlay">
-                                <a href="contact.html" class="card-cta">View Project Details →</a>
+                        <!-- 4. IIDM Lucknow -->
+                        <div class="portfolio-card modal-project-card">
+                            <div class="card-image-wrapper">
+                                <div class="card-image card-image-iidm">
+                                    <div class="santosh-card-overlay-badge">
+                                        <div class="santosh-badge-brand">
+                                            <span class="santosh-badge-icon">🎓</span>
+                                            <div class="santosh-badge-text">
+                                                <span class="santosh-badge-title">IIDM Lucknow</span>
+                                                <span class="santosh-badge-url">iidmlucknow.in</span>
+                                            </div>
+                                        </div>
+                                        <span class="santosh-live-pill">Live Site ↗</span>
+                                    </div>
+                                </div>
+                                <div class="card-overlay">
+                                    <a href="https://iidmlucknow.in/" target="_blank" rel="noopener" class="card-cta">Visit Website ↗</a>
+                                </div>
+                            </div>
+                            <div class="card-meta">
+                                <div class="tags"><span>Digital Marketing Academy</span></div>
+                                <h3 class="card-title">IIDM Digital Marketing Institute</h3>
+                                <p class="card-desc">Educational institute website featuring career courses, student syllabus details, and online enrollment inquiry.</p>
+                                <div class="project-stat-strip">
+                                    <a href="https://iidmlucknow.in/" target="_blank" rel="noopener" style="font-weight:700; color:var(--accent-color); text-decoration:none;">iidmlucknow.in ↗</a>
+                                </div>
                             </div>
                         </div>
-                        <div class="card-meta">
-                            <div class="tags"><span>Website Design &amp; Code</span></div>
-                            <h3 class="card-title">Software Landing Page</h3>
-                            <p class="card-desc">A modern landing page designed to explain software features clearly and convert visitors into trial users.</p>
-                        </div>
-                    </div>
 
-                    <div class="portfolio-card" data-category="brand">
-                        <div class="card-image-wrapper">
-                            <div class="card-image bg-logo" style="background-image: url('assets/images/logo_icon.jpg');"></div>
-                            <div class="card-overlay">
-                                <a href="contact.html" class="card-cta">View Project Details →</a>
+                        <!-- 5. International Shri Vidyapeetham -->
+                        <div class="portfolio-card modal-project-card">
+                            <div class="card-image-wrapper">
+                                <div class="card-image card-image-isvp">
+                                    <div class="santosh-card-overlay-badge">
+                                        <div class="santosh-badge-brand">
+                                            <span class="santosh-badge-icon">🕉️</span>
+                                            <div class="santosh-badge-text">
+                                                <span class="santosh-badge-title">ISVP Foundation</span>
+                                                <span class="santosh-badge-url">internationalshrividyapeetham.com</span>
+                                            </div>
+                                        </div>
+                                        <span class="santosh-live-pill">Live Site ↗</span>
+                                    </div>
+                                </div>
+                                <div class="card-overlay">
+                                    <a href="https://internationalshrividyapeetham.com/" target="_blank" rel="noopener" class="card-cta">Visit Website ↗</a>
+                                </div>
+                            </div>
+                            <div class="card-meta">
+                                <div class="tags"><span>Vedic Heritage &amp; Foundation</span></div>
+                                <h3 class="card-title">International Shri Vidyapeetham</h3>
+                                <p class="card-desc">Spiritual learning &amp; Vedic heritage foundation site detailing initiatives, ancient wisdom archives, and event calendar.</p>
+                                <div class="project-stat-strip">
+                                    <a href="https://internationalshrividyapeetham.com/" target="_blank" rel="noopener" style="font-weight:700; color:var(--accent-color); text-decoration:none;">internationalshrividyapeetham.com ↗</a>
+                                </div>
                             </div>
                         </div>
-                        <div class="card-meta">
-                            <div class="tags"><span>Brand &amp; Design System</span></div>
-                            <h3 class="card-title">Thryv Media Brand Identity</h3>
-                            <p class="card-desc">Complete brand guidelines, custom logo identity, and web presence built for our own agency launch.</p>
-                        </div>
-                    </div>
 
-                    <div class="portfolio-card" data-category="web">
-                        <div class="card-image-wrapper">
-                            <div class="card-image" style="background: linear-gradient(135deg, #d4f5e2, #a8e6c5);"></div>
-                            <div class="card-overlay">
-                                <a href="contact.html" class="card-cta">View Project Details →</a>
-                            </div>
-                        </div>
-                        <div class="card-meta">
-                            <div class="tags"><span>Web Application</span></div>
-                            <h3 class="card-title">Patient Care Portal</h3>
-                            <p class="card-desc">An easy patient booking portal with appointment scheduling, doctor profiles, and secure health updates.</p>
-                        </div>
                     </div>
-
-                    <div class="portfolio-card" data-category="saas">
-                        <div class="card-image-wrapper">
-                            <div class="card-image" style="background: linear-gradient(135deg, #fdf4d4, #f5e4a8);"></div>
-                            <div class="card-overlay">
-                                <a href="contact.html" class="card-cta">View Project Details →</a>
-                            </div>
-                        </div>
-                        <div class="card-meta">
-                            <div class="tags"><span>Web Software</span></div>
-                            <h3 class="card-title">Team Workspace Tool</h3>
-                            <p class="card-desc">A web dashboard built for team collaboration with task boards, project timers, and easy document sharing.</p>
-                        </div>
-                    </div>
-
                 </div>
             </div>
-        </section>
+        </div>
+
+        <!-- 2. E-COMMERCE WEBSITES MODAL -->
+        <div class="category-modal" id="modal-ecommerce" aria-hidden="true">
+            <div class="modal-backdrop"></div>
+            <div class="modal-container">
+                <div class="modal-header">
+                    <div class="modal-header-title">
+                        <span class="modal-icon">🛒</span>
+                        <div>
+                            <h2>E-Commerce Websites Collection</h2>
+                            <p>Online stores, direct-to-consumer brand sites, and digital storefronts</p>
+                        </div>
+                    </div>
+                    <button class="modal-close-btn" data-close-modal aria-label="Close modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="user-site-notice">
+                        ✅ <strong>5 Stores Organized:</strong> Santosh Jewellers, Amaara Botanicals, Bunka Studio, Regale Home, and Hastyakala.
+                    </div>
+                    <div class="modal-projects-grid">
+
+                        <!-- 1. Santosh Jewellers (FIRST in E-Commerce) -->
+                        <div class="portfolio-card modal-project-card">
+                            <div class="card-image-wrapper">
+                                <div class="card-image card-image-santosh">
+                                    <div class="santosh-card-overlay-badge">
+                                        <div class="santosh-badge-brand">
+                                            <span class="santosh-badge-icon">👑</span>
+                                            <div class="santosh-badge-text">
+                                                <span class="santosh-badge-title">Santosh Jewellers</span>
+                                                <span class="santosh-badge-url">santoshjwellers.com</span>
+                                            </div>
+                                        </div>
+                                        <span class="santosh-live-pill">Live Store ↗</span>
+                                    </div>
+                                </div>
+                                <div class="card-overlay">
+                                    <a href="https://santoshjwellers.com" target="_blank" rel="noopener" class="card-cta">Visit Store ↗</a>
+                                </div>
+                            </div>
+                            <div class="card-meta">
+                                <div class="tags"><span>Fine Jewelry E-Commerce</span></div>
+                                <h3 class="card-title">Santosh Jewellers Fine Jewelry</h3>
+                                <p class="card-desc">Luxury gold and diamond jewelry store with live gold rate updates and WhatsApp checkout.</p>
+                                <div class="project-stat-strip">
+                                    <a href="https://santoshjwellers.com" target="_blank" rel="noopener" style="font-weight:700; color:var(--accent-color); text-decoration:none;">santoshjwellers.com ↗</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. Amaara Botanicals -->
+                        <div class="portfolio-card modal-project-card">
+                            <div class="card-image-wrapper">
+                                <div class="card-image card-image-amaara">
+                                    <div class="santosh-card-overlay-badge">
+                                        <div class="santosh-badge-brand">
+                                            <span class="santosh-badge-icon">🌿</span>
+                                            <div class="santosh-badge-text">
+                                                <span class="santosh-badge-title">Amaara Botanicals</span>
+                                                <span class="santosh-badge-url">amaarabotanicals.com</span>
+                                            </div>
+                                        </div>
+                                        <span class="santosh-live-pill">Live Store ↗</span>
+                                    </div>
+                                </div>
+                                <div class="card-overlay">
+                                    <a href="https://www.amaarabotanicals.com/" target="_blank" rel="noopener" class="card-cta">Visit Store ↗</a>
+                                </div>
+                            </div>
+                            <div class="card-meta">
+                                <div class="tags"><span>B2B/D2C Wellness Store</span></div>
+                                <h3 class="card-title">Amaara Botanicals Shilajit &amp; Organic Store</h3>
+                                <p class="card-desc">B2B &amp; D2C manufacturer store for pure Shilajit resin, wellness supplements, and natural health products.</p>
+                                <div class="project-stat-strip">
+                                    <a href="https://www.amaarabotanicals.com/" target="_blank" rel="noopener" style="font-weight:700; color:var(--accent-color); text-decoration:none;">amaarabotanicals.com ↗</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. Bunka Studio -->
+                        <div class="portfolio-card modal-project-card">
+                            <div class="card-image-wrapper">
+                                <div class="card-image card-image-bunka">
+                                    <div class="santosh-card-overlay-badge">
+                                        <div class="santosh-badge-brand">
+                                            <span class="santosh-badge-icon">👗</span>
+                                            <div class="santosh-badge-text">
+                                                <span class="santosh-badge-title">Bunka Studio</span>
+                                                <span class="santosh-badge-url">bunka.in</span>
+                                            </div>
+                                        </div>
+                                        <span class="santosh-live-pill">Live Store ↗</span>
+                                    </div>
+                                </div>
+                                <div class="card-overlay">
+                                    <a href="https://bunka.in/" target="_blank" rel="noopener" class="card-cta">Visit Store ↗</a>
+                                </div>
+                            </div>
+                            <div class="card-meta">
+                                <div class="tags"><span>Fashion &amp; Apparel Store</span></div>
+                                <h3 class="card-title">Bunka Homegrown Apparel Label</h3>
+                                <p class="card-desc">Contemporary Indian clothing label blending textiles, craft, and movement-friendly designer garments.</p>
+                                <div class="project-stat-strip">
+                                    <a href="https://bunka.in/" target="_blank" rel="noopener" style="font-weight:700; color:var(--accent-color); text-decoration:none;">bunka.in ↗</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4. Regale Home Living -->
+                        <div class="portfolio-card modal-project-card">
+                            <div class="card-image-wrapper">
+                                <div class="card-image card-image-regale">
+                                    <div class="santosh-card-overlay-badge">
+                                        <div class="santosh-badge-brand">
+                                            <span class="santosh-badge-icon">🏺</span>
+                                            <div class="santosh-badge-text">
+                                                <span class="santosh-badge-title">Regale Home Living</span>
+                                                <span class="santosh-badge-url">regalehome.com</span>
+                                            </div>
+                                        </div>
+                                        <span class="santosh-live-pill">Live Store ↗</span>
+                                    </div>
+                                </div>
+                                <div class="card-overlay">
+                                    <a href="https://www.regalehome.com/" target="_blank" rel="noopener" class="card-cta">Visit Store ↗</a>
+                                </div>
+                            </div>
+                            <div class="card-meta">
+                                <div class="tags"><span>Luxury Home Décor</span></div>
+                                <h3 class="card-title">Regale Home Décor &amp; Living</h3>
+                                <p class="card-desc">Artisan-inspired home furnishings, stylish home décor, and luxury interior products store.</p>
+                                <div class="project-stat-strip">
+                                    <a href="https://www.regalehome.com/" target="_blank" rel="noopener" style="font-weight:700; color:var(--accent-color); text-decoration:none;">regalehome.com ↗</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 5. Hastyakala -->
+                        <div class="portfolio-card modal-project-card">
+                            <div class="card-image-wrapper">
+                                <div class="card-image card-image-hastyakala">
+                                    <div class="santosh-card-overlay-badge">
+                                        <div class="santosh-badge-brand">
+                                            <span class="santosh-badge-icon">🎨</span>
+                                            <div class="santosh-badge-text">
+                                                <span class="santosh-badge-title">Hastyakala</span>
+                                                <span class="santosh-badge-url">hastyakala.com</span>
+                                            </div>
+                                        </div>
+                                        <span class="santosh-live-pill">Live Store ↗</span>
+                                    </div>
+                                </div>
+                                <div class="card-overlay">
+                                    <a href="https://hastyakala.com/" target="_blank" rel="noopener" class="card-cta">Visit Store ↗</a>
+                                </div>
+                            </div>
+                            <div class="card-meta">
+                                <div class="tags"><span>Artisan Crafts Store</span></div>
+                                <h3 class="card-title">Hastyakala Handmade Crafts</h3>
+                                <p class="card-desc">Handmade products and artisan crafts collected directly from master craftspeople across India.</p>
+                                <div class="project-stat-strip">
+                                    <a href="https://hastyakala.com/" target="_blank" rel="noopener" style="font-weight:700; color:var(--accent-color); text-decoration:none;">hastyakala.com ↗</a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. PORTFOLIO WEBSITES MODAL -->
+        <div class="category-modal" id="modal-portfolio" aria-hidden="true">
+            <div class="modal-backdrop"></div>
+            <div class="modal-container">
+                <div class="modal-header">
+                    <div class="modal-header-title">
+                        <span class="modal-icon">🎨</span>
+                        <div>
+                            <h2>Portfolio Websites Collection</h2>
+                            <p>Personal portfolios, creative studio showcases, and agency sites</p>
+                        </div>
+                    </div>
+                    <button class="modal-close-btn" data-close-modal aria-label="Close modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="user-site-notice">
+                        ✅ <strong>Portfolio Collection Active:</strong> Showcasing studio &amp; creative professional portfolios.
+                    </div>
+                    <div class="modal-projects-grid">
+                        <div class="portfolio-card modal-project-card">
+                            <div class="card-image-wrapper">
+                                <div class="card-image card-image-portfolio">
+                                    <div class="project-card-header-badge">
+                                        <span class="badge-icon">📐</span>
+                                        <div class="badge-text">
+                                            <span class="badge-title">Elena Vance Studio</span>
+                                            <span class="badge-sub">elenavance.design</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-meta">
+                                <div class="tags"><span>Architectural Portfolio</span></div>
+                                <h3 class="card-title">Elena Vance Design Portfolio</h3>
+                                <p class="card-desc">Luxury personal portfolio website crafted for an interior architect with interactive project galleries.</p>
+                            </div>
+                        </div>
+
+                        <div class="portfolio-card modal-project-card placeholder-add-card">
+                            <div class="add-card-inner">
+                                <span class="add-plus">+</span>
+                                <h4>Add More Portfolio Sites</h4>
+                                <p>Share additional portfolio URLs &amp; titles to append here anytime.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. DYNAMIC WEBSITES MODAL -->
+        <div class="category-modal" id="modal-dynamic" aria-hidden="true">
+            <div class="modal-backdrop"></div>
+            <div class="modal-container">
+                <div class="modal-header">
+                    <div class="modal-header-title">
+                        <span class="modal-icon">⚡</span>
+                        <div>
+                            <h2>Dynamic Websites Collection</h2>
+                            <p>Real-time database platforms, search engines, and live dynamic services</p>
+                        </div>
+                    </div>
+                    <button class="modal-close-btn" data-close-modal aria-label="Close modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="user-site-notice">
+                        ✅ <strong>3 Dynamic Platforms Organized:</strong> The Fortune Pathway, Learnees, and The Awadh Punch.
+                    </div>
+                    <div class="modal-projects-grid">
+
+                        <!-- The Fortune Pathway -->
+                        <div class="portfolio-card modal-project-card">
+                            <div class="card-image-wrapper">
+                                <div class="card-image card-image-fortune">
+                                    <div class="santosh-card-overlay-badge">
+                                        <div class="santosh-badge-brand">
+                                            <span class="santosh-badge-icon">🔮</span>
+                                            <div class="santosh-badge-text">
+                                                <span class="santosh-badge-title">The Fortune Pathway</span>
+                                                <span class="santosh-badge-url">thefortunepathway.com</span>
+                                            </div>
+                                        </div>
+                                        <span class="santosh-live-pill">Live Site ↗</span>
+                                    </div>
+                                </div>
+                                <div class="card-overlay">
+                                    <a href="https://thefortunepathway.com/" target="_blank" rel="noopener" class="card-cta">Visit Website ↗</a>
+                                </div>
+                            </div>
+                            <div class="card-meta">
+                                <div class="tags"><span>Dynamic Consultation &amp; Astro-Shop</span></div>
+                                <h3 class="card-title">The Fortune Pathway Consultation Portal</h3>
+                                <p class="card-desc">Live astrology consultation engine featuring instant calls, astrologer wallet, astro shop, and Vastu services.</p>
+                                <div class="project-stat-strip">
+                                    <a href="https://thefortunepathway.com/" target="_blank" rel="noopener" style="font-weight:700; color:var(--accent-color); text-decoration:none;">thefortunepathway.com ↗</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Learnees -->
+                        <div class="portfolio-card modal-project-card">
+                            <div class="card-image-wrapper">
+                                <div class="card-image card-image-learnees">
+                                    <div class="santosh-card-overlay-badge">
+                                        <div class="santosh-badge-brand">
+                                            <span class="santosh-badge-icon">📖</span>
+                                            <div class="santosh-badge-text">
+                                                <span class="santosh-badge-title">Learnees</span>
+                                                <span class="santosh-badge-url">learnees.com</span>
+                                            </div>
+                                        </div>
+                                        <span class="santosh-live-pill">Live Site ↗</span>
+                                    </div>
+                                </div>
+                                <div class="card-overlay">
+                                    <a href="https://www.learnees.com/" target="_blank" rel="noopener" class="card-cta">Visit Website ↗</a>
+                                </div>
+                            </div>
+                            <div class="card-meta">
+                                <div class="tags"><span>Coaching &amp; Educator Platform</span></div>
+                                <h3 class="card-title">Learnees Educator Discovery Engine</h3>
+                                <p class="card-desc">Dynamic platform connecting students with coaching institutes, tutors, and direct course enrollments.</p>
+                                <div class="project-stat-strip">
+                                    <a href="https://www.learnees.com/" target="_blank" rel="noopener" style="font-weight:700; color:var(--accent-color); text-decoration:none;">learnees.com ↗</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- The Awadh Punch -->
+                        <div class="portfolio-card modal-project-card">
+                            <div class="card-image-wrapper">
+                                <div class="card-image card-image-awadh">
+                                    <div class="santosh-card-overlay-badge">
+                                        <div class="santosh-badge-brand">
+                                            <span class="santosh-badge-icon">📰</span>
+                                            <div class="santosh-badge-text">
+                                                <span class="santosh-badge-title">The Awadh Punch</span>
+                                                <span class="santosh-badge-url">awadhpunch.in</span>
+                                            </div>
+                                        </div>
+                                        <span class="santosh-live-pill">Live Site ↗</span>
+                                    </div>
+                                </div>
+                                <div class="card-overlay">
+                                    <a href="https://awadhpunch.in/" target="_blank" rel="noopener" class="card-cta">Visit Website ↗</a>
+                                </div>
+                            </div>
+                            <div class="card-meta">
+                                <div class="tags"><span>Dynamic News &amp; Media Portal</span></div>
+                                <h3 class="card-title">The Awadh Punch News Portal</h3>
+                                <p class="card-desc">Dynamic news publishing engine delivering regional updates, media coverage, and real-time news feeds.</p>
+                                <div class="project-stat-strip">
+                                    <a href="https://awadhpunch.in/" target="_blank" rel="noopener" style="font-weight:700; color:var(--accent-color); text-decoration:none;">awadhpunch.in ↗</a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. COMPANY'S PERSONAL MLM DASHBOARDS MODAL -->
+        <div class="category-modal" id="modal-mlm" aria-hidden="true">
+            <div class="modal-backdrop"></div>
+            <div class="modal-container">
+                <div class="modal-header">
+                    <div class="modal-header-title">
+                        <span class="modal-icon">📊</span>
+                        <div>
+                            <h2>Company's Personal MLM Dashboards Collection</h2>
+                            <p>Multi-tier MLM, network marketing, downline tree visualizers, and affiliate portals</p>
+                        </div>
+                    </div>
+                    <button class="modal-close-btn" data-close-modal aria-label="Close modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="user-site-notice">
+                        ✅ <strong>MLM Dashboards Collection Active:</strong> Custom direct sales &amp; downline management consoles.
+                    </div>
+                    <div class="modal-projects-grid">
+                        <div class="portfolio-card modal-project-card">
+                            <div class="card-image-wrapper">
+                                <div class="card-image card-image-mlm">
+                                    <div class="project-card-header-badge">
+                                        <span class="badge-icon">📊</span>
+                                        <div class="badge-text">
+                                            <span class="badge-title">Nexus Global Enterprise</span>
+                                            <span class="badge-sub">nexusmlm.internal</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-meta">
+                                <div class="tags"><span>Personal MLM Dashboard</span></div>
+                                <h3 class="card-title">Nexus Enterprise MLM Dashboard</h3>
+                                <p class="card-desc">Custom network marketing portal with interactive downline tree, commission calculations, and team volume metrics.</p>
+                            </div>
+                        </div>
+
+                        <div class="portfolio-card modal-project-card placeholder-add-card">
+                            <div class="add-card-inner">
+                                <span class="add-plus">+</span>
+                                <h4>Add More MLM Dashboards</h4>
+                                <p>Share additional MLM system URLs &amp; titles to append here anytime.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. COMPANY DASHBOARDS MODAL -->
+        <div class="category-modal" id="modal-company-dashboards" aria-hidden="true">
+            <div class="modal-backdrop"></div>
+            <div class="modal-container">
+                <div class="modal-header">
+                    <div class="modal-header-title">
+                        <span class="modal-icon">💼</span>
+                        <div>
+                            <h2>Company Dashboards Collection</h2>
+                            <p>Internal operational dashboards, enterprise auth portals, and business tools</p>
+                        </div>
+                    </div>
+                    <button class="modal-close-btn" data-close-modal aria-label="Close modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="user-site-notice">
+                        ✅ <strong>2 Company Dashboards Organized:</strong> RHC World Enterprise Portal &amp; Thryv Operations Dashboard.
+                    </div>
+                    <div class="modal-projects-grid">
+
+                        <!-- RHC World -->
+                        <div class="portfolio-card modal-project-card">
+                            <div class="card-image-wrapper">
+                                <div class="card-image card-image-rhc">
+                                    <div class="santosh-card-overlay-badge">
+                                        <div class="santosh-badge-brand">
+                                            <span class="santosh-badge-icon">🔑</span>
+                                            <div class="santosh-badge-text">
+                                                <span class="santosh-badge-title">RHC World</span>
+                                                <span class="santosh-badge-url">web.rhcworld.com</span>
+                                            </div>
+                                        </div>
+                                        <span class="santosh-live-pill">Live Portal ↗</span>
+                                    </div>
+                                </div>
+                                <div class="card-overlay">
+                                    <a href="https://web.rhcworld.com/auth/sign-in" target="_blank" rel="noopener" class="card-cta">Visit Sign-In Portal ↗</a>
+                                </div>
+                            </div>
+                            <div class="card-meta">
+                                <div class="tags"><span>Enterprise Portal &amp; Authentication</span></div>
+                                <h3 class="card-title">RHC World Business Sign-In Portal</h3>
+                                <p class="card-desc">Secure enterprise sign-in portal and workspace management system for RHC World organization members.</p>
+                                <div class="project-stat-strip">
+                                    <a href="https://web.rhcworld.com/auth/sign-in" target="_blank" rel="noopener" style="font-weight:700; color:var(--accent-color); text-decoration:none;">web.rhcworld.com ↗</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Thryv Operations -->
+                        <div class="portfolio-card modal-project-card">
+                            <div class="card-image-wrapper">
+                                <div class="card-image card-image-info">
+                                    <div class="santosh-card-overlay-badge">
+                                        <div class="santosh-badge-brand">
+                                            <span class="santosh-badge-icon">💼</span>
+                                            <div class="santosh-badge-text">
+                                                <span class="santosh-badge-title">Thryv Internal Ops</span>
+                                                <span class="santosh-badge-url">ops.thryv.internal</span>
+                                            </div>
+                                        </div>
+                                        <span class="santosh-live-pill">Internal Portal</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-meta">
+                                <div class="tags"><span>Company Dashboard</span></div>
+                                <h3 class="card-title">Thryv Operations Dashboard</h3>
+                                <p class="card-desc">Centralized business management dashboard featuring client project timers, invoicing, and team workload analytics.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <!-- CTA Band -->
         <section class="cta-band dark-section section-reveal">
@@ -200,24 +822,49 @@
                     <div class="footer-logo">
                         <img src="assets/images/logo_brand.png" alt="Thryv Media Logo" class="footer-logo-brand">
                     </div>
-                    <p>Building modern websites with care.</p>
+                    <p>Building high-converting modern websites &amp; custom digital platforms for ambitious brands.</p>
                 </div>
                 <div class="footer-col links">
                     <h4>Navigation</h4>
                     <ul>
                         <li><a href="index.html">Home</a></li>
-                        <li><a href="about.html">About</a></li>
+                        <li><a href="about.html">About Us</a></li>
                         <li><a href="services.html">Services</a></li>
-                        <li><a href="work.html">Work</a></li>
-                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="work.html">Our Work</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
                     </ul>
                 </div>
                 <div class="footer-col links">
-                    <h4>Socials</h4>
-                    <ul>
-                        <li><a href="#">LinkedIn</a></li>
-                        <li><a href="#">Twitter/X</a></li>
-                        <li><a href="#">Instagram</a></li>
+                    <h4>Direct Contact</h4>
+                    <ul class="footer-contact-list">
+                        <li>
+                            <span class="contact-icon">📞</span>
+                            <div>
+                                <a href="tel:+917985591914" class="footer-phone-link">+91 7985591914</a>
+                                <a href="tel:+919305756763" class="footer-phone-link">+91 9305756763</a>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="contact-icon">✉️</span>
+                            <a href="mailto:hello@thryvmedia.in" class="footer-contact-link">hello@thryvmedia.in</a>
+                        </li>
+                        <li>
+                            <span class="contact-icon">📍</span>
+                            <span class="footer-contact-text">Lucknow &amp; Delhi NCR, India</span>
+                        </li>
+                        <li>
+                            <span class="contact-icon">🕒</span>
+                            <span class="footer-contact-text">Mon - Sat: 9 AM - 8 PM IST</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="footer-col links">
+                    <h4>Social Media</h4>
+                    <ul class="footer-social-list">
+                        <li><a href="https://wa.me/917985591914" target="_blank" rel="noopener"><span class="social-icon">💬</span> WhatsApp Business</a></li>
+                        <li><a href="https://linkedin.com" target="_blank" rel="noopener"><span class="social-icon">💼</span> LinkedIn</a></li>
+                        <li><a href="https://instagram.com" target="_blank" rel="noopener"><span class="social-icon">📸</span> Instagram</a></li>
+                        <li><a href="https://x.com" target="_blank" rel="noopener"><span class="social-icon">🪶</span> Twitter / X</a></li>
                     </ul>
                 </div>
             </div>
