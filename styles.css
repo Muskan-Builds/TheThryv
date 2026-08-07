@@ -2509,6 +2509,37 @@ h1, h2, h3, h4, h5, h6 {
     gap: 1.25rem;
   }
 
+  .category-modal {
+    padding: 0.85rem;
+  }
+
+  .modal-container {
+    max-height: 94vh;
+    border-radius: 20px;
+  }
+
+  .modal-header {
+    padding: 1.25rem 1.5rem;
+  }
+
+  .modal-header-title h2 {
+    font-size: 1.25rem;
+  }
+
+  .modal-body {
+    padding: 1.25rem;
+  }
+
+  .modal-projects-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .category-folder-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
   .portfolio-grid {
     grid-template-columns: 1fr;
   }
@@ -2684,6 +2715,44 @@ h1, h2, h3, h4, h5, h6 {
 
   .social-links-contact {
     justify-content: flex-start;
+  }
+
+  .category-modal {
+    padding: 0.5rem;
+  }
+
+  .modal-container {
+    max-height: 96vh;
+    border-radius: 16px;
+  }
+
+  .modal-header {
+    padding: 1rem 1.25rem;
+  }
+
+  .modal-close-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 1.5rem;
+  }
+
+  .modal-body {
+    padding: 1rem;
+  }
+
+  .growth-highlight-card {
+    grid-column: span 2;
+    padding: 1rem;
+  }
+
+  .growth-stat {
+    font-size: 2.1rem;
+  }
+
+  .up-arrow-badge {
+    width: 28px;
+    height: 28px;
+    font-size: 1rem;
   }
 
   .hero-ctas, .about-hero-ctas, .about-ind-hero-ctas {
