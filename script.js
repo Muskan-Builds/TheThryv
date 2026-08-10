@@ -179,6 +179,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const formData = new FormData(form);
             const name = formData.get('name') || '';
             const email = formData.get('email') || '';
+            const phone = formData.get('phone') || '';
             const service = formData.get('service') || '';
             const message = formData.get('message') || '';
 
@@ -211,7 +212,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 console.warn('FormSubmit AJAX error, opening mailto fallback:', err);
                 
                 const mailtoSubject = encodeURIComponent(`New Project Query from ${name}`);
-                const mailtoBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nService Interested In: ${service}\n\nProject Details:\n${message}`);
+                const mailtoBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nService Interested In: ${service}\n\nProject Details:\n${message}`);
                 window.location.href = `mailto:thethryvmedia@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
 
                 if (btn) {
@@ -386,15 +387,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const name = document.getElementById('name') ? document.getElementById('name').value.trim() : '';
             const email = document.getElementById('email') ? document.getElementById('email').value.trim() : '';
+            const phone = document.getElementById('phone') ? document.getElementById('phone').value.trim() : '';
             const service = document.getElementById('service') ? document.getElementById('service').value : '';
             const message = document.getElementById('message') ? document.getElementById('message').value.trim() : '';
 
             const clientName = name || 'Client';
             const clientEmail = email ? ` (Email: ${email})` : '';
+            const clientPhone = phone ? `\n📞 *Phone:* ${phone}` : '';
             const clientService = service || 'Website / Web App Project';
             const clientMsg = message || 'Interested in discussing a project with Thryv Media.';
 
-            const text = `Hi Thryv Media! 👋 I have a project inquiry via your website:\n\n👤 *Name:* ${clientName}${clientEmail}\n💼 *Service Needed:* ${clientService}\n📝 *Project Brief:* ${clientMsg}\n\nPlease get back to me on WhatsApp or Phone!`;
+            const text = `Hi Thryv Media! 👋 I have a project inquiry via your website:\n\n👤 *Name:* ${clientName}${clientEmail}${clientPhone}\n💼 *Service Needed:* ${clientService}\n📝 *Project Brief:* ${clientMsg}\n\nPlease get back to me on WhatsApp or Phone!`;
 
             const waUrl = `https://wa.me/917985591914?text=${encodeURIComponent(text)}`;
             window.open(waUrl, '_blank');
