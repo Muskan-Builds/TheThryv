@@ -614,7 +614,7 @@
                         </li>
                         <li>
                             <span class="contact-icon">✉️</span>
-                            <a href="mailto:hello@thryvmedia.in" class="footer-contact-link">hello@thryvmedia.in</a>
+                            <a href="mailto:thethryvmedia@gmail.com" class="footer-contact-link">thethryvmedia@gmail.com</a>
                         </li>
                         <li>
                             <span class="contact-icon">📍</span>
@@ -643,7 +643,93 @@
                 </div>
             </div>
         </div>
-    </footer>
+    <!-- Floating WhatsApp Widget -->
+    <div class="whatsapp-float-container">
+      <div class="whatsapp-popup" id="whatsapp-popup">
+        <div class="whatsapp-popup-header">
+          <div class="whatsapp-avatar">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17.472 14.382C17.115 14.204 15.362 13.342 15.035 13.224C14.708 13.106 14.47 13.047 14.232 13.404C13.994 13.761 13.311 14.564 13.103 14.802C12.895 15.04 12.687 15.069 12.33 14.891C11.973 14.713 10.822 14.335 9.458 13.12C8.396 12.172 7.68 10.999 7.472 10.642C7.264 10.285 7.45 10.091 7.628 9.914C7.788 9.755 7.984 9.497 8.162 9.289C8.34 9.081 8.399 8.932 8.518 8.694C8.637 8.456 8.578 8.248 8.489 8.07C8.4 7.892 7.686 6.137 7.389 5.424C7.1 4.729 6.805 4.824 6.597 4.814C6.4 4.804 6.162 4.804 5.924 4.804C5.686 4.804 5.3 4.893 4.973 5.25C4.646 5.607 3.725 6.469 3.725 8.223C3.725 9.977 5.003 11.672 5.181 11.91C5.359 12.148 7.696 15.746 11.272 17.292C12.123 17.659 12.784 17.877 13.303 18.042C14.156 18.313 14.933 18.274 15.547 18.182C16.232 18.08 17.657 17.319 17.954 16.486C18.251 15.653 18.251 14.94 18.162 14.791C18.073 14.642 17.835 14.553 17.472 14.382Z" fill="white"/>
+              <path d="M12.004 2C6.482 2 2 6.48 2 12C2 13.821 2.489 15.59 3.418 17.136L2.052 22.131L7.172 20.784C8.665 21.644 10.366 22.099 12.004 22C17.525 22 22.007 17.52 22.007 12C22.007 6.48 17.525 2 12.004 2ZM12.004 20.313C10.518 20.313 9.062 19.914 7.79 19.16L7.49 18.982L4.444 19.782L5.258 16.845L5.062 16.533C4.24 15.226 3.805 13.684 3.805 12.001C3.805 7.479 7.48 3.804 12.004 3.804C16.527 3.804 20.203 7.479 20.203 12.001C20.203 16.523 16.527 20.313 12.004 20.313Z" fill="white"/>
+            </svg>
+          </div>
+          <div class="whatsapp-header-text">
+            <strong>Chat with Thryv Media</strong>
+            <span><span class="online-indicator"></span> Typically replies instantly</span>
+          </div>
+          <button class="whatsapp-close-btn" id="whatsapp-close" aria-label="Close WhatsApp chat popup">&times;</button>
+        </div>
+        <div class="whatsapp-tabs">
+          <button class="wa-tab-btn active" data-tab="wa-direct-chat">Direct Lines</button>
+          <button class="wa-tab-btn" data-tab="wa-auto-form">⚡ Quick Form</button>
+        </div>
+
+        <div class="whatsapp-popup-body">
+          <div class="wa-tab-content active" id="wa-direct-chat">
+            <p class="whatsapp-welcome-msg">Hi there! 👋 Connect directly with our team on WhatsApp to discuss your website or digital project:</p>
+            <div class="whatsapp-lines">
+              <a href="https://wa.me/917985591914?text=Hi%20Thryv%20Media,%20I'd%20like%20to%20discuss%20a%20website%20project!" target="_blank" rel="noopener" class="whatsapp-line-card">
+                <div class="line-icon">💬</div>
+                <div class="line-info">
+                  <span class="line-title">Primary Line (Call / WhatsApp)</span>
+                  <span class="line-number">+91 7985591914</span>
+                </div>
+                <span class="line-arrow">↗</span>
+              </a>
+              <a href="https://wa.me/919305756763?text=Hi%20Thryv%20Media,%20I'd%20like%20to%20discuss%20a%20website%20project!" target="_blank" rel="noopener" class="whatsapp-line-card">
+                <div class="line-icon">💬</div>
+                <div class="line-info">
+                  <span class="line-title">Secondary Line (Call / WhatsApp)</span>
+                  <span class="line-number">+91 9305756763</span>
+                </div>
+                <span class="line-arrow">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="wa-tab-content" id="wa-auto-form">
+            <form class="wa-auto-inquiry-form" onsubmit="return false;">
+              <div class="wa-form-group">
+                <label>Your Name</label>
+                <input type="text" class="wa-form-input wa-input-name" placeholder="e.g. Rahul Sharma" required />
+              </div>
+              <div class="wa-form-group">
+                <label>Service Needed</label>
+                <select class="wa-form-select wa-select-service">
+                  <option value="E-Commerce Website">E-Commerce Website</option>
+                  <option value="Informational Website">Informational Website</option>
+                  <option value="Dynamic Web App">Dynamic Web App</option>
+                  <option value="Corporate / Company Site">Corporate / Company Site</option>
+                  <option value="Website Redesign & Upgrades">Website Redesign & Upgrades</option>
+                </select>
+              </div>
+              <div class="wa-form-group">
+                <label>Contact Line</label>
+                <select class="wa-form-select wa-select-phone">
+                  <option value="917985591914">+91 7985591914 (Primary)</option>
+                  <option value="919305756763">+91 9305756763 (Secondary)</option>
+                </select>
+              </div>
+              <div class="wa-form-group">
+                <label>Project Details (Optional)</label>
+                <textarea class="wa-form-textarea wa-input-msg" rows="2" placeholder="Tell us briefly about your business or features needed..."></textarea>
+              </div>
+              <button type="button" class="wa-submit-btn">
+                <span>Send via WhatsApp</span>
+                <span class="wa-btn-icon">⚡↗</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <button class="whatsapp-float-btn" id="whatsapp-toggle" aria-label="Open WhatsApp Chat">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382C17.115 14.204 15.362 13.342 15.035 13.224C14.708 13.106 14.47 13.047 14.232 13.404C13.994 13.761 13.311 14.564 13.103 14.802C12.895 15.04 12.687 15.069 12.33 14.891C11.973 14.713 10.822 14.335 9.458 13.12C8.396 12.172 7.68 10.999 7.472 10.642C7.264 10.285 7.45 10.091 7.628 9.914C7.788 9.081 8.399 8.932 8.518 8.694C8.637 8.456 8.578 8.248 8.489 8.07C8.4 7.892 7.686 6.137 7.389 5.424C7.1 4.729 6.805 4.824 6.597 4.814C6.4 4.804 6.162 4.804 5.924 4.804C5.686 4.804 5.3 4.893 4.973 5.25C4.646 5.607 3.725 6.469 3.725 8.223C3.725 9.977 5.003 11.672 5.181 11.91C5.359 12.148 7.696 15.746 11.272 17.292C12.123 17.659 12.784 17.877 13.303 18.042C14.156 18.313 14.933 18.274 15.547 18.182C16.232 18.08 17.657 17.319 17.954 16.486C18.251 15.653 18.251 14.94 18.162 14.791C18.073 14.642 17.835 14.553 17.472 14.382Z" fill="white"/>
+          <path d="M12.004 2C6.482 2 2 6.48 2 12C2 13.821 2.489 15.59 3.418 17.136L2.052 22.131L7.172 20.784C8.665 21.644 10.366 22.099 12.004 22C17.525 22 22.007 17.52 22.007 12C22.007 6.48 17.525 2 12.004 2ZM12.004 20.313C10.518 20.313 9.062 19.914 7.79 19.16L7.49 18.982L4.444 19.782L5.258 16.845L5.062 16.533C4.24 15.226 3.805 13.684 3.805 12.001C3.805 7.479 7.48 3.804 12.004 3.804C16.527 3.804 20.203 7.479 20.203 12.001C20.203 16.523 16.527 20.313 12.004 20.313Z" fill="white"/>
+        </svg>
+        <span class="whatsapp-badge-notification">2</span>
+      </button>
+    </div>
 
     <script src="script.js"></script>
 </body>

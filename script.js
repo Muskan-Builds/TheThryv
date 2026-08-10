@@ -159,27 +159,82 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Form Submission Handler (Prevent default)
+    // Form Submission Handler (Sends email to thethryvmedia@gmail.com)
     const form = document.getElementById('contact-form');
     if (form) {
-        form.addEventListener('submit', (e) => {
+        form.addEventListener('submit', async (e) => {
             e.preventDefault();
-            // Get button to show loading/success state
-            const btn = form.querySelector('button');
-            const originalText = btn.innerText;
-            btn.innerText = 'SENDING...';
+            const btn = document.getElementById('submit-btn') || form.querySelector('button[type="submit"]');
+            const statusMsg = document.getElementById('form-status-msg');
+            const originalText = btn ? btn.innerText : 'SEND MESSAGE ✉️';
             
-            // Simulate network request
-            setTimeout(() => {
-                btn.innerText = 'MESSAGE SENT!';
-                btn.style.backgroundColor = '#10B981'; // Success Green
-                form.reset();
+            if (btn) {
+                btn.disabled = true;
+                btn.innerText = 'SENDING...';
+            }
+            if (statusMsg) {
+                statusMsg.style.display = 'none';
+            }
+
+            const formData = new FormData(form);
+            const name = formData.get('name') || '';
+            const email = formData.get('email') || '';
+            const service = formData.get('service') || '';
+            const message = formData.get('message') || '';
+
+            try {
+                const response = await fetch('https://formsubmit.co/ajax/thethryvmedia@gmail.com', {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    if (btn) {
+                        btn.innerText = 'MESSAGE SENT! ✓';
+                        btn.style.backgroundColor = '#10B981';
+                    }
+                    if (statusMsg) {
+                        statusMsg.style.display = 'block';
+                        statusMsg.style.backgroundColor = 'rgba(16, 185, 129, 0.15)';
+                        statusMsg.style.color = '#10B981';
+                        statusMsg.style.border = '1px solid rgba(16, 185, 129, 0.3)';
+                        statusMsg.innerHTML = 'Thank you! Your query has been sent to <strong>thethryvmedia@gmail.com</strong>. We will get back to you shortly.';
+                    }
+                    form.reset();
+                } else {
+                    throw new Error('FormSubmit endpoint error');
+                }
+            } catch (err) {
+                console.warn('FormSubmit AJAX error, opening mailto fallback:', err);
                 
+                const mailtoSubject = encodeURIComponent(`New Project Query from ${name}`);
+                const mailtoBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nService Interested In: ${service}\n\nProject Details:\n${message}`);
+                window.location.href = `mailto:thethryvmedia@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+
+                if (btn) {
+                    btn.innerText = 'MESSAGE SENT! ✓';
+                    btn.style.backgroundColor = '#10B981';
+                }
+                if (statusMsg) {
+                    statusMsg.style.display = 'block';
+                    statusMsg.style.backgroundColor = 'rgba(16, 185, 129, 0.15)';
+                    statusMsg.style.color = '#10B981';
+                    statusMsg.style.border = '1px solid rgba(16, 185, 129, 0.3)';
+                    statusMsg.innerHTML = 'Your query has been prepared and opened in your email client for <strong>thethryvmedia@gmail.com</strong>.';
+                }
+                form.reset();
+            } finally {
                 setTimeout(() => {
-                    btn.innerText = originalText;
-                    btn.style.backgroundColor = '';
-                }, 3000);
-            }, 1000);
+                    if (btn) {
+                        btn.disabled = false;
+                        btn.innerText = originalText;
+                        btn.style.backgroundColor = '';
+                    }
+                }, 4000);
+            }
         });
     }
 
@@ -255,5 +310,95 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    // ── Floating WhatsApp Widget Toggle & Automated Form ────
+    const whatsappToggle = document.getElementById('whatsapp-toggle');
+    const whatsappPopup = document.getElementById('whatsapp-popup');
+    const whatsappClose = document.getElementById('whatsapp-close');
+
+    if (whatsappToggle && whatsappPopup) {
+        whatsappToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            whatsappPopup.classList.toggle('active');
+        });
+
+        if (whatsappClose) {
+            whatsappClose.addEventListener('click', (e) => {
+                e.stopPropagation();
+                whatsappPopup.classList.remove('active');
+            });
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!whatsappPopup.contains(e.target) && !whatsappToggle.contains(e.target)) {
+                whatsappPopup.classList.remove('active');
+            }
+        });
+
+        // Tab Switching Logic
+        const tabBtns = whatsappPopup.querySelectorAll('.wa-tab-btn');
+        const tabContents = whatsappPopup.querySelectorAll('.wa-tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const targetId = btn.getAttribute('data-tab');
+
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+
+                btn.classList.add('active');
+                const targetContent = whatsappPopup.querySelector(`#${targetId}`);
+                if (targetContent) targetContent.classList.add('active');
+            });
+        });
+
+        // Automated Form Submission Logic
+        const submitBtn = whatsappPopup.querySelector('.wa-submit-btn');
+        if (submitBtn) {
+            submitBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const nameInput = whatsappPopup.querySelector('.wa-input-name');
+                const serviceSelect = whatsappPopup.querySelector('.wa-select-service');
+                const phoneSelect = whatsappPopup.querySelector('.wa-select-phone');
+                const msgInput = whatsappPopup.querySelector('.wa-input-msg');
+
+                const name = nameInput && nameInput.value.trim() ? nameInput.value.trim() : 'Client';
+                const service = serviceSelect ? serviceSelect.value : 'Web Development';
+                const phone = phoneSelect ? phoneSelect.value : '917985591914';
+                const details = msgInput && msgInput.value.trim() ? msgInput.value.trim() : 'Looking forward to building or upgrading our website.';
+
+                const text = `Hi Thryv Media! 👋 I have a project inquiry:\n\n👤 *Name:* ${name}\n💼 *Service:* ${service}\n📝 *Details:* ${details}\n\nPlease get in touch with me!`;
+                
+                const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+                window.open(waUrl, '_blank');
+            });
+        }
+    }
+
+    // Main Contact Page - Send via WhatsApp Button Handler
+    const contactWaBtn = document.getElementById('contact-wa-btn');
+    if (contactWaBtn) {
+        contactWaBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('name') ? document.getElementById('name').value.trim() : '';
+            const email = document.getElementById('email') ? document.getElementById('email').value.trim() : '';
+            const service = document.getElementById('service') ? document.getElementById('service').value : '';
+            const message = document.getElementById('message') ? document.getElementById('message').value.trim() : '';
+
+            const clientName = name || 'Client';
+            const clientEmail = email ? ` (Email: ${email})` : '';
+            const clientService = service || 'Website / Web App Project';
+            const clientMsg = message || 'Interested in discussing a project with Thryv Media.';
+
+            const text = `Hi Thryv Media! 👋 I have a project inquiry via your website:\n\n👤 *Name:* ${clientName}${clientEmail}\n💼 *Service Needed:* ${clientService}\n📝 *Project Brief:* ${clientMsg}\n\nPlease get back to me on WhatsApp or Phone!`;
+
+            const waUrl = `https://wa.me/917985591914?text=${encodeURIComponent(text)}`;
+            window.open(waUrl, '_blank');
+        });
+    }
 });
 
