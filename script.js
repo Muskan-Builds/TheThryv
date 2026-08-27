@@ -209,11 +209,19 @@ document.addEventListener('DOMContentLoaded', () => {
                     throw new Error('FormSubmit endpoint error');
                 }
             } catch (err) {
-                console.warn('FormSubmit AJAX error, opening mailto fallback:', err);
+                console.warn('FormSubmit AJAX error, opening mailto/gmail fallback:', err);
                 
                 const mailtoSubject = encodeURIComponent(`New Project Query from ${name}`);
                 const mailtoBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nService Interested In: ${service}\n\nProject Details:\n${message}`);
-                window.location.href = `mailto:thethryvmedia@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+                
+                const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=thethryvmedia@gmail.com&su=${mailtoSubject}&body=${mailtoBody}`;
+                const mailtoUrl = `mailto:thethryvmedia@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+
+                // Open Gmail Compose in new tab, or fallback to standard mailto
+                const newWin = window.open(gmailUrl, '_blank');
+                if (!newWin || newWin.closed || typeof newWin.closed === 'undefined') {
+                    window.location.href = mailtoUrl;
+                }
 
                 if (btn) {
                     btn.innerText = 'MESSAGE SENT! ✓';
@@ -224,7 +232,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     statusMsg.style.backgroundColor = 'rgba(16, 185, 129, 0.15)';
                     statusMsg.style.color = '#10B981';
                     statusMsg.style.border = '1px solid rgba(16, 185, 129, 0.3)';
-                    statusMsg.innerHTML = 'Your query has been prepared and opened in your email client for <strong>thethryvmedia@gmail.com</strong>.';
+                    statusMsg.innerHTML = 'Your query has been opened in Gmail for <strong>thethryvmedia@gmail.com</strong>.';
                 }
                 form.reset();
             } finally {
@@ -238,6 +246,28 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
+    // ── Global Smart Email Link Handler (Opens Gmail Web & Mailto) ─────
+    document.addEventListener('click', (e) => {
+        const mailLink = e.target.closest('a[href^="mailto:"]');
+        if (mailLink) {
+            e.preventDefault();
+            const href = mailLink.getAttribute('href');
+            const email = href.replace('mailto:', '').split('?')[0];
+            const searchParams = href.includes('?') ? href.substring(href.indexOf('?') + 1) : '';
+            
+            // Direct Gmail Web Compose URL
+            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}${searchParams ? '&' + searchParams : ''}`;
+            
+            // Try opening Gmail Web Compose in a new tab
+            const newWindow = window.open(gmailUrl, '_blank');
+            
+            // If popup blocked or on mobile without browser popups, trigger native mailto
+            if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
+                window.location.href = href;
+            }
+        }
+    });
 
     // ── Category Folder Modals (work.html) ────────────────
     const folderCards = document.querySelectorAll('.category-folder-card[data-open-modal]');
