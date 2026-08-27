@@ -1,0 +1,6 @@
+# Robots.txt for Thryv Media
+User-agent: *
+Allow: /
+
+# Sitemap Location
+Sitemap: https://thethryvmedia.com/sitemap.xml

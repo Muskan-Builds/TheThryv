@@ -3200,6 +3200,39 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: 0 4px 15px rgba(37, 211, 102, 0.35);
 }
 
+/* ── Real Media Icons Styling ───────────────────────────── */
+.footer-social-list li a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.92rem;
+  transition: all var(--trans-fast);
+}
+
+.social-svg-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+  transition: transform var(--trans-fast), fill var(--trans-fast);
+}
+
+.social-svg-icon.wa-icon { fill: #25D366; }
+.social-svg-icon.fb-icon { fill: #1877F2; }
+.social-svg-icon.li-icon { fill: #0A66C2; }
+.social-svg-icon.ig-icon { fill: #E4405F; }
+.social-svg-icon.tw-icon { fill: #F5F5F5; }
+
+.footer-social-list li a:hover {
+  color: var(--accent-color);
+}
+
+.footer-social-list li a:hover .social-svg-icon {
+  transform: scale(1.22) rotate(4deg);
+}
+
+
 .wa-submit-btn:hover {
   background: #1EBE5D;
   transform: translateY(-1px);
