@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Study – FMCSA‑Compliant ELD Log File Generation | Thryv Media</title>
+    <meta name="description" content="How a single feature gave commercial truck drivers a one‑click, FMCSA‑compliant ELD log file they can email without touching a spreadsheet.">
+    <meta name="keywords" content="ELD, FMCSA, log file generation, case study, Thryv Media, software development">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Thryv Media">
+    <meta name="theme-color" content="#121212">
+    <link rel="canonical" href="https://thethryvmedia.com/case-study-fmcsadec.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Thryv Media">
+    <meta property="og:url" content="https://thethryvmedia.com/case-study-fmcsadec.html">
+    <meta property="og:title" content="FMCSA‑Compliant ELD Log File Generation – Case Study">
+    <meta property="og:description" content="One‑click ELD log file generation that eliminated manual formatting for commercial truck drivers.">
+    <meta property="og:image" content="https://thethryvmedia.com/assets/images/logo_brand.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="FMCSA‑Compliant ELD Log File Generation – Case Study">
+    <meta name="twitter:description" content="One‑click ELD log file generation that eliminated manual formatting for commercial truck drivers.">
+    <meta name="twitter:image" content="https://thethryvmedia.com/assets/images/logo_brand.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link rel="apple-touch-icon" href="assets/images/favicon.png">
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* ── Case Study page‑specific styles ── */
+
+        /* Hero breadcrumb back link */
+        .cs-back {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            color: var(--dark-text-muted);
+            text-decoration: none;
+            font-size: .8rem;
+            font-weight: 600;
+            letter-spacing: .05em;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            transition: color var(--trans-fast);
+        }
+        .cs-back:hover { color: var(--accent-color); }
+
+        /* Meta pill row beneath the title */
+        .cs-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .75rem;
+            margin-top: 2rem;
+        }
+        .cs-meta-pill {
+            padding: .4rem 1rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,.12);
+            font-size: .75rem;
+            font-weight: 600;
+            letter-spacing: .04em;
+            color: var(--dark-text-muted);
+            background: rgba(255,255,255,.03);
+        }
+        .cs-meta-pill.accent {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            background: rgba(115,175,25,.08);
+        }
+
+        /* ── Challenge / Solution / Result cards ── */
+        /* We reuse .light-section + .service-card but adapt for dark context */
+        .cs-cards-section { padding: 0 0 8rem; background: var(--dark-bg); }
+        .cs-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        .cs-card {
+            background: var(--dark-bg-alt);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255,255,255,.05);
+            transition: transform var(--trans-med), border-color var(--trans-med), box-shadow var(--trans-med);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .cs-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(115,175,25,.25);
+            box-shadow: 0 20px 60px rgba(0,0,0,.3);
+        }
+        .cs-card-icon { font-size: 2.5rem; }
+        .cs-card-label {
+            font-size: .7rem;
+            font-weight: 700;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            color: var(--accent-color);
+        }
+        .cs-card h3 {
+            font-size: 1.4rem;
+            color: var(--dark-text);
+            line-height: 1.3;
+        }
+        .cs-card p {
+            font-size: .95rem;
+            color: var(--dark-text-muted);
+            line-height: 1.75;
+            flex: 1;
+        }
+
+        /* ── Impact stat strip (dark background) ── */
+        .cs-impact-section {
+            padding: 6rem 0;
+            background: var(--dark-bg-alt);
+            border-top: 1px solid rgba(255,255,255,.05);
+            border-bottom: 1px solid rgba(255,255,255,.05);
+        }
+        .cs-impact-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .cs-stat {
+            text-align: center;
+            padding: 2rem 4rem;
+            flex: 1;
+            min-width: 140px;
+        }
+        .cs-stat-num {
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 800;
+            letter-spacing: -.04em;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+        .cs-stat-label {
+            font-size: .8rem;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            color: var(--dark-text-muted);
+            margin-top: .5rem;
+        }
+        .cs-stat-divider {
+            width: 1px; height: 80px;
+            background: rgba(255,255,255,.08);
+            flex-shrink: 0;
+        }
+
+        /* ── Contribution list (light section) ── */
+        .cs-contrib-section { padding: 8rem 0; background: var(--light-bg); }
+        .cs-contrib-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+        .cs-contrib-intro p {
+            font-size: 1.125rem;
+            color: var(--light-text-muted);
+            line-height: 1.75;
+            margin-top: 1.5rem;
+        }
+
+        /* Contribution step cards */
+        .cs-steps { display: flex; flex-direction: column; gap: 1.25rem; }
+        .cs-step {
+            display: flex;
+            gap: 1.25rem;
+            align-items: flex-start;
+            background: #fff;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--light-bg-alt);
+            transition: transform var(--trans-med), box-shadow var(--trans-med), border-color var(--trans-med);
+        }
+        .cs-step:hover {
+            transform: translateX(6px);
+            box-shadow: 0 8px 30px rgba(0,0,0,.07);
+            border-color: rgba(115,175,25,.3);
+        }
+        .cs-step-num {
+            width: 36px; height: 36px;
+            min-width: 36px;
+            border-radius: 50%;
+            background: var(--accent-gradient);
+            color: #fff;
+            font-weight: 800;
+            font-size: .85rem;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .cs-step-body h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--light-text);
+            margin-bottom: .35rem;
+        }
+        .cs-step-body p {
+            font-size: .875rem;
+            color: var(--light-text-muted);
+            line-height: 1.65;
+        }
+
+        /* ── Tech tag pills (dark context) ── */
+        .cs-tech-section { padding: 5rem 0; background: var(--dark-bg); }
+        .cs-tech-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .cs-cards-grid { grid-template-columns: 1fr; }
+            .cs-contrib-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .cs-stat { padding: 2rem 2rem; }
+            .cs-stat-divider { display: none; }
+        }
+        @media (max-width: 600px) {
+            .cs-impact-grid { flex-direction: column; }
+        }
+    </style>
+</head>
+<body class="loading">
+    <div id="cursor-dot" class="cursor-dot"></div>
+
+    <!-- ═══════════════════ NAV ═══════════════════ -->
+    <nav class="navbar dark-nav" id="navbar">
+        <div class="logo">
+            <a href="index.html"><img src="assets/images/logo_brand.png" alt="Thryv Media Logo" class="nav-logo-brand"></a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="hover-link">HOME</a></li>
+            <li><a href="about.html" class="hover-link">ABOUT US</a></li>
+            <li><a href="services.html" class="hover-link">SERVICES</a></li>
+            <li><a href="work.html" class="hover-link">OUR WORK</a></li>
+            <li><a href="case-study-fmcsadec.html" class="hover-link active-link">CASE STUDY</a></li>
+        </ul>
+        <a href="contact.html" class="btn-outline">CONTACT US</a>
+        <div class="burger" id="burger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+    <!-- Mobile overlay -->
+    <div class="nav-overlay" id="nav-overlay">
+        <ul class="overlay-links">
+            <li><a href="index.html" class="nav-item">Home</a></li>
+            <li><a href="about.html" class="nav-item">About Us</a></li>
+            <li><a href="services.html" class="nav-item">Services</a></li>
+            <li><a href="work.html" class="nav-item">Our Work</a></li>
+            <li><a href="case-study-fmcsadec.html" class="nav-item">Case Study</a></li>
+            <li><a href="contact.html" class="nav-item">Contact Us</a></li>
+        </ul>
+    </div>
+
+    <main>
+
+        <!-- ═══════════════════ PAGE HERO ═══════════════════ -->
+        <section class="page-hero dark-section section-reveal">
+            <div class="container">
+                <a href="work.html" class="cs-back">← Back to Our Work</a>
+                <div class="label-tag">CASE STUDY</div>
+                <h1 class="hero-title">
+                    FMCSA‑Compliant<br>
+                    <span class="serif-italic accent-text">ELD Log File Generation</span>
+                </h1>
+                <p class="hero-subtitle">
+                    How a targeted feature gave commercial truck drivers a one‑click path to generating regulation‑ready log files — no manual formatting, no errors.
+                </p>
+
+                <!-- Meta tags -->
+                <div class="cs-meta-row">
+                    <span class="cs-meta-pill accent">✦ Compliance Feature</span>
+                    <span class="cs-meta-pill">🚛 Transportation Tech</span>
+                    <span class="cs-meta-pill">📄 ELD / FMCSA</span>
+                    <span class="cs-meta-pill">⚙️ Back‑End Logic</span>
+                    <span class="cs-meta-pill">✅ Fully Tested</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ════════════ CHALLENGE / SOLUTION / RESULT CARDS ════════════ -->
+        <section class="cs-cards-section section-reveal">
+            <div class="container">
+                <div class="cs-cards-grid">
+
+                    <!-- Challenge -->
+                    <div class="cs-card">
+                        <div class="cs-card-icon">⚠️</div>
+                        <div class="cs-card-label">The Challenge</div>
+                        <h3>No Way to Share Compliant Records</h3>
+                        <p>
+                            Drivers needed a reliable way to share their electronic logging records by email. The application had no feature to produce the exact FMCSA‑mandated file format, leaving drivers at risk of formatting errors every time they needed to submit or share their logs.
+                        </p>
+                    </div>
+
+                    <!-- Solution -->
+                    <div class="cs-card">
+                        <div class="cs-card-icon">💡</div>
+                        <div class="cs-card-label">The Solution</div>
+                        <h3>One‑Click Regulation‑Ready Files</h3>
+                        <p>
+                            I implemented a log‑file generation module that reads the driver's ELD records directly from the application, maps every field to the FMCSA‑required structure, and produces a correctly formatted file ready to share — all without the driver touching any configuration.
+                        </p>
+                    </div>
+
+                    <!-- Result -->
+                    <div class="cs-card">
+                        <div class="cs-card-icon">🏆</div>
+                        <div class="cs-card-label">The Result</div>
+                        <h3>Compliance at the Push of a Button</h3>
+                        <p>
+                            Drivers can now generate a properly structured, regulation‑compliant log file directly from the system. The manual preparation step is gone, and the risk of formatting mistakes during inspections or audits is eliminated completely.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ════════════ IMPACT STATS ════════════ -->
+        <section class="cs-impact-section section-reveal">
+            <div class="container">
+                <div class="label-tag" style="display:block; text-align:center; width:fit-content; margin: 0 auto 3rem;">IMPACT AT A GLANCE</div>
+                <div class="cs-impact-grid">
+
+                    <div class="cs-stat">
+                        <div class="cs-stat-num">
+                            <span class="stat-counter" data-target="100" data-suffix="%">0%</span>
+                        </div>
+                        <div class="cs-stat-label">FMCSA Format Compliance</div>
+                    </div>
+
+                    <div class="cs-stat-divider"></div>
+
+                    <div class="cs-stat">
+                        <div class="cs-stat-num">
+                            <span class="stat-counter" data-target="0" data-suffix=" min">– min</span>
+                        </div>
+                        <div class="cs-stat-label">Manual Prep Time</div>
+                    </div>
+
+                    <div class="cs-stat-divider"></div>
+
+                    <div class="cs-stat">
+                        <div class="cs-stat-num">
+                            <span class="stat-counter" data-target="1" data-suffix=" click">0</span>
+                        </div>
+                        <div class="cs-stat-label">To Generate & Share</div>
+                    </div>
+
+                    <div class="cs-stat-divider"></div>
+
+                    <div class="cs-stat">
+                        <div class="cs-stat-num">
+                            <span class="stat-counter" data-target="0" data-suffix=" errors">–</span>
+                        </div>
+                        <div class="cs-stat-label">Formatting Errors on File Output</div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ════════════ TECH PILLS ════════════ -->
+        <section class="cs-tech-section section-reveal">
+            <div class="container">
+                <div class="label-tag" style="display:block; text-align:center; width:fit-content; margin: 0 auto;">TECHNOLOGIES & SKILLS</div>
+                <div class="cs-tech-pills">
+                    <div class="pill"><span class="star">✦</span> ELD / FMCSA Spec</div>
+                    <div class="pill highlight"><span class="star">✦</span> File Generation Logic</div>
+                    <div class="pill"><span class="star">✦</span> Data Mapping</div>
+                    <div class="pill highlight"><span class="star">✦</span> Workflow Integration</div>
+                    <div class="pill"><span class="star">✦</span> Compliance Testing</div>
+                    <div class="pill"><span class="star">✦</span> Backend Development</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ════════════ CONTRIBUTIONS ════════════ -->
+        <section class="cs-contrib-section section-reveal">
+            <div class="container">
+                <div class="cs-contrib-grid">
+
+                    <!-- Left: Intro copy -->
+                    <div class="cs-contrib-intro">
+                        <div class="label-tag" style="border-color: var(--light-text); color: var(--light-text);">MY CONTRIBUTION</div>
+                        <h2 class="section-heading">
+                            What I <span class="serif-italic">Built &amp; Delivered</span>
+                        </h2>
+                        <p>
+                            This was a full‑stack implementation task — starting from reading the FMCSA electronic logging specification, through writing and wiring the generation logic, all the way to testing the output against the spec to confirm every single field was correct.
+                        </p>
+                        <p style="margin-top:1rem;">
+                            The feature was then integrated cleanly into the existing driver workflow so that it felt like a natural part of the product rather than a bolted‑on addition.
+                        </p>
+                        <a href="contact.html" class="btn-solid mt-2">DISCUSS A SIMILAR PROJECT</a>
+                    </div>
+
+                    <!-- Right: Step cards -->
+                    <div class="cs-steps">
+
+                        <div class="cs-step">
+                            <div class="cs-step-num">01</div>
+                            <div class="cs-step-body">
+                                <h4>Analyzed the Required ELD / FMCSA File Structure</h4>
+                                <p>Read the official FMCSA electronic logging specification to understand every required field, segment ordering, and formatting rule before writing a single line of code.</p>
+                            </div>
+                        </div>
+
+                        <div class="cs-step">
+                            <div class="cs-step-num">02</div>
+                            <div class="cs-step-body">
+                                <h4>Implemented the File‑Generation Logic</h4>
+                                <p>Built the core module that assembles the file from scratch — writing each data segment in the exact sequence and format prescribed by the regulation.</p>
+                            </div>
+                        </div>
+
+                        <div class="cs-step">
+                            <div class="cs-step-num">03</div>
+                            <div class="cs-step-body">
+                                <h4>Mapped Application Data to the Required Format</h4>
+                                <p>Connected every internal data model field to its corresponding FMCSA output field, handling edge cases like missing values and data‑type conversions.</p>
+                            </div>
+                        </div>
+
+                        <div class="cs-step">
+                            <div class="cs-step-num">04</div>
+                            <div class="cs-step-body">
+                                <h4>Added the Feature to the Existing Workflow</h4>
+                                <p>Integrated the generation trigger into the driver‑facing UI so the feature felt native — one action in the existing flow, not an extra detour.</p>
+                            </div>
+                        </div>
+
+                        <div class="cs-step">
+                            <div class="cs-step-num">05</div>
+                            <div class="cs-step-body">
+                                <h4>Tested Generated Records Against the Expected Structure</h4>
+                                <p>Validated every produced file against the specification, comparing field by field to confirm 100% structural compliance before shipping.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ════════════ CTA BAND ════════════ -->
+        <section class="cta-band dark-section section-reveal">
+            <div class="container cta-band-inner">
+                <h2 class="section-heading">Have a <span class="serif-italic">compliance challenge?</span></h2>
+                <a href="contact.html" class="btn-solid">LET'S TALK</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ═══════════════════ FOOTER ═══════════════════ -->
+    <footer class="footer dark-section">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-col brand">
+                    <div class="footer-logo">
+                        <img src="assets/images/logo_brand.png" alt="Thryv Media Logo" class="footer-logo-brand">
+                    </div>
+                    <p>Building high-converting modern websites &amp; custom digital platforms for ambitious brands.</p>
+                </div>
+                <div class="footer-col links">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="work.html">Our Work</a></li>
+                        <li><a href="case-study-fmcsadec.html">Case Study</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col links">
+                    <h4>Direct Contact</h4>
+                    <ul class="footer-contact-list">
+                        <li>
+                            <span class="contact-icon">📞</span>
+                            <div>
+                                <a href="tel:+917985591914" class="footer-phone-link">+91 7985591914</a>
+                                <a href="tel:+919305756763" class="footer-phone-link">+91 9305756763</a>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="contact-icon">✉️</span>
+                            <a href="mailto:thethryvmedia@gmail.com" class="footer-contact-link">thethryvmedia@gmail.com</a>
+                        </li>
+                        <li>
+                            <span class="contact-icon">📍</span>
+                            <span class="footer-contact-text">Lucknow &amp; Delhi NCR, India</span>
+                        </li>
+                        <li>
+                            <span class="contact-icon">🕒</span>
+                            <span class="footer-contact-text">Mon - Sat: 9 AM - 8 PM IST</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="footer-col links">
+                    <h4>Social Media</h4>
+                    <ul class="footer-social-list">
+                        <li><a href="https://wa.me/917985591914" target="_blank" rel="noopener">
+                            <svg class="social-svg-icon wa-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.357-.178-2.11-1.04-2.437-1.118-.327-.118-.565.238-.803.595-.208.238-.416.267-.773.089-.357-.178-1.508-.556-2.872-1.771-1.062-.948-1.778-2.121-1.986-2.478-.208-.357-.022-.551.156-.728.16-.159.356-.417.534-.625.178-.208.237-.357.356-.595.119-.238.06-.446-.029-.624-.089-.178-.803-1.933-1.1-2.646-.297-.713-.592-.618-.8-.628-.197-.01-.435-.01-.673-.01-.238 0-.624.089-.951.446-.327.357-1.248 1.219-1.248 2.973 0 1.754 1.278 3.449 1.456 3.687.178.238 2.515 3.836 6.091 5.382.851.367 1.512.585 2.031.75.853.271 1.63.232 2.244.14.685-.102 2.11-.863 2.407-1.696.297-.833.297-1.546.208-1.695-.089-.149-.327-.238-.69-.409z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.306C8.425 21.529 10.151 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18c-1.548 0-3.016-.414-4.29-1.135l-.307-.173-3.18.834.848-3.102-.19-.302A7.95 7.95 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/></svg>
+                            WhatsApp Business
+                        </a></li>
+                        <li><a href="https://www.facebook.com/robert.hook.9889" target="_blank" rel="noopener">
+                            <svg class="social-svg-icon fb-icon" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                            Facebook
+                        </a></li>
+                        <li><a href="https://linkedin.com" target="_blank" rel="noopener">
+                            <svg class="social-svg-icon li-icon" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-1.12.82-1.96 1.95-1.96s1.95.84 1.95 1.96v4.93h2.79M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.74a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2z"/></svg>
+                            LinkedIn
+                        </a></li>
+                        <li><a href="https://www.instagram.com/thethryvmedia?igsh=dGZneWZkbmI2Z3Y0" target="_blank" rel="noopener">
+                            <svg class="social-svg-icon ig-icon" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.161-2.759 6.161-6.163c0-3.403-2.758-6.162-6.161-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                            Instagram
+                        </a></li>
+                        <li><a href="https://x.com" target="_blank" rel="noopener">
+                            <svg class="social-svg-icon tw-icon" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                            Twitter / X
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="big-footer-text">THRYV MEDIA</div>
+                <div class="copyright">
+                    <p>&copy; 2026 Thryv Media. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating WhatsApp Widget -->
+        <div class="whatsapp-float-container">
+            <div class="whatsapp-popup" id="whatsapp-popup">
+                <div class="whatsapp-popup-header">
+                    <div class="whatsapp-avatar">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17.472 14.382C17.115 14.204 15.362 13.342 15.035 13.224C14.708 13.106 14.47 13.047 14.232 13.404C13.994 13.761 13.311 14.564 13.103 14.802C12.895 15.04 12.687 15.069 12.33 14.891C11.973 14.713 10.822 14.335 9.458 13.12C8.396 12.172 7.68 10.999 7.472 10.642C7.264 10.285 7.45 10.091 7.628 9.914C7.788 9.755 7.984 9.497 8.162 9.289C8.34 9.081 8.399 8.932 8.518 8.694C8.637 8.456 8.578 8.248 8.489 8.07C8.4 7.892 7.686 6.137 7.389 5.424C7.1 4.729 6.805 4.824 6.597 4.814C6.4 4.804 6.162 4.804 5.924 4.804C5.686 4.804 5.3 4.893 4.973 5.25C4.646 5.607 3.725 6.469 3.725 8.223C3.725 9.977 5.003 11.672 5.181 11.91C5.359 12.148 7.696 15.746 11.272 17.292C12.123 17.659 12.784 17.877 13.303 18.042C14.156 18.313 14.933 18.274 15.547 18.182C16.232 18.08 17.657 17.319 17.954 16.486C18.251 15.653 18.251 14.94 18.162 14.791C18.073 14.642 17.835 14.553 17.472 14.382Z" fill="white"/>
+                            <path d="M12.004 2C6.482 2 2 6.48 2 12C2 13.821 2.489 15.59 3.418 17.136L2.052 22.131L7.172 20.784C8.665 21.644 10.366 22.099 12.004 22C17.525 22 22.007 17.52 22.007 12C22.007 6.48 17.525 2 12.004 2ZM12.004 20.313C10.518 20.313 9.062 19.914 7.79 19.16L7.49 18.982L4.444 19.782L5.258 16.845L5.062 16.533C4.24 15.226 3.805 13.684 3.805 12.001C3.805 7.479 7.48 3.804 12.004 3.804C16.527 3.804 20.203 7.479 20.203 12.001C20.203 16.523 16.527 20.313 12.004 20.313Z" fill="white"/>
+                        </svg>
+                    </div>
+                    <div class="whatsapp-header-text">
+                        <strong>Chat with Thryv Media</strong>
+                        <span><span class="online-indicator"></span> Typically replies instantly</span>
+                    </div>
+                    <button class="whatsapp-close-btn" id="whatsapp-close" aria-label="Close WhatsApp chat popup">&times;</button>
+                </div>
+                <div class="whatsapp-tabs">
+                    <button class="wa-tab-btn active" data-tab="wa-direct-chat">Direct Lines</button>
+                    <button class="wa-tab-btn" data-tab="wa-auto-form">⚡ Quick Form</button>
+                </div>
+                <div class="whatsapp-popup-body">
+                    <div class="wa-tab-content active" id="wa-direct-chat">
+                        <p class="whatsapp-welcome-msg">Hi there! 👋 Connect directly with our team on WhatsApp to discuss your website or digital project:</p>
+                        <div class="whatsapp-lines">
+                            <a href="https://wa.me/917985591914?text=Hi%20Thryv%20Media,%20I'd%20like%20to%20discuss%20a%20website%20project!" target="_blank" rel="noopener" class="whatsapp-line-card">
+                                <div class="line-icon">💬</div>
+                                <div class="line-info">
+                                    <span class="line-title">Primary Line (Call / WhatsApp)</span>
+                                    <span class="line-number">+91 7985591914</span>
+                                </div>
+                                <span class="line-arrow">↗</span>
+                            </a>
+                            <a href="https://wa.me/919305756763?text=Hi%20Thryv%20Media,%20I'd%20like%20to%20discuss%20a%20website%20project!" target="_blank" rel="noopener" class="whatsapp-line-card">
+                                <div class="line-icon">💬</div>
+                                <div class="line-info">
+                                    <span class="line-title">Secondary Line (Call / WhatsApp)</span>
+                                    <span class="line-number">+91 9305756763</span>
+                                </div>
+                                <span class="line-arrow">↗</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="wa-tab-content" id="wa-auto-form">
+                        <form class="wa-auto-inquiry-form" onsubmit="return false;">
+                            <div class="wa-form-group">
+                                <label>Your Name</label>
+                                <input type="text" class="wa-form-input wa-input-name" placeholder="e.g. Rahul Sharma" required />
+                            </div>
+                            <div class="wa-form-group">
+                                <label>Service Needed</label>
+                                <select class="wa-form-select wa-select-service">
+                                    <option value="E-Commerce Website">E-Commerce Website</option>
+                                    <option value="Informational Website">Informational Website</option>
+                                    <option value="Dynamic Web App">Dynamic Web App</option>
+                                    <option value="Corporate / Company Site">Corporate / Company Site</option>
+                                    <option value="Website Redesign &amp; Upgrades">Website Redesign &amp; Upgrades</option>
+                                </select>
+                            </div>
+                            <div class="wa-form-group">
+                                <label>Contact Line</label>
+                                <select class="wa-form-select wa-select-phone">
+                                    <option value="917985591914">+91 7985591914 (Primary)</option>
+                                    <option value="919305756763">+91 9305756763 (Secondary)</option>
+                                </select>
+                            </div>
+                            <div class="wa-form-group">
+                                <label>Project Details (Optional)</label>
+                                <textarea class="wa-form-textarea wa-input-msg" rows="2" placeholder="Tell us briefly about your business or features needed..."></textarea>
+                            </div>
+                            <button type="button" class="wa-submit-btn">
+                                <span>Send via WhatsApp</span>
+                                <span class="wa-btn-icon">⚡↗</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <button class="whatsapp-float-btn" id="whatsapp-toggle" aria-label="Open WhatsApp Chat">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M17.472 14.382C17.115 14.204 15.362 13.342 15.035 13.224C14.708 13.106 14.47 13.047 14.232 13.404C13.994 13.761 13.311 14.564 13.103 14.802C12.895 15.04 12.687 15.069 12.33 14.891C11.973 14.713 10.822 14.335 9.458 13.12C8.396 12.172 7.68 10.999 7.472 10.642C7.264 10.285 7.45 10.091 7.628 9.914C7.788 9.081 8.399 8.932 8.518 8.694C8.637 8.456 8.578 8.248 8.489 8.07C8.4 7.892 7.686 6.137 7.389 5.424C7.1 4.729 6.805 4.824 6.597 4.814C6.4 4.804 6.162 4.804 5.924 4.804C5.686 4.804 5.3 4.893 4.973 5.25C4.646 5.607 3.725 6.469 3.725 8.223C3.725 9.977 5.003 11.672 5.181 11.91C5.359 12.148 7.696 15.746 11.272 17.292C12.123 17.659 12.784 17.877 13.303 18.042C14.156 18.313 14.933 18.274 15.547 18.182C16.232 18.08 17.657 17.319 17.954 16.486C18.251 15.653 18.251 14.94 18.162 14.791C18.073 14.642 17.835 14.553 17.472 14.382Z" fill="white"/>
+                    <path d="M12.004 2C6.482 2 2 6.48 2 12C2 13.821 2.489 15.59 3.418 17.136L2.052 22.131L7.172 20.784C8.665 21.644 10.366 22.099 12.004 22C17.525 22 22.007 17.52 22.007 12C22.007 6.48 17.525 2 12.004 2ZM12.004 20.313C10.518 20.313 9.062 19.914 7.79 19.16L7.49 18.982L4.444 19.782L5.258 16.845L5.062 16.533C4.24 15.226 3.805 13.684 3.805 12.001C3.805 7.479 7.48 3.804 12.004 3.804C16.527 3.804 20.203 7.479 20.203 12.001C20.203 16.523 16.527 20.313 12.004 20.313Z" fill="white"/>
+                </svg>
+                <span class="whatsapp-badge-notification">2</span>
+            </button>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "script.js": {
+    "mtime": 1788635869.0580542,
+    "seen": 1788691102.9723363,
+    "ast_hash": "cd769f4a1a48e5cd1752e82ac293e645",
+    "semantic_hash": "cd769f4a1a48e5cd1752e82ac293e645"
+  },
+  "about.html": {
+    "mtime": 1788690465.0542803,
+    "seen": 1788691102.9723475,
+    "ast_hash": "75524d24809ae40fba3e34f70b9921f4",
+    "semantic_hash": "75524d24809ae40fba3e34f70b9921f4"
+  },
+  "case-study-fmcsadec.html": {
+    "mtime": 1788690487.5532806,
+    "seen": 1788691102.9723525,
+    "ast_hash": "a76ec38288b59fdc0b29c84367a22c82",
+    "semantic_hash": "a76ec38288b59fdc0b29c84367a22c82"
+  },
+  "contact.html": {
+    "mtime": 1788690465.0626647,
+    "seen": 1788691102.9723551,
+    "ast_hash": "a442150c05d0b031cccaa881bd8df3a4",
+    "semantic_hash": "a442150c05d0b031cccaa881bd8df3a4"
+  },
+  "index.html": {
+    "mtime": 1788690465.064854,
+    "seen": 1788691102.972358,
+    "ast_hash": "b4a09538032f56ececbf146670249606",
+    "semantic_hash": "b4a09538032f56ececbf146670249606"
+  },
+  "robots.txt": {
+    "mtime": 1788635869.0580542,
+    "seen": 1788691102.9723604,
+    "ast_hash": "5ebf7d780996569887fb823b986fe281",
+    "semantic_hash": "5ebf7d780996569887fb823b986fe281"
+  },
+  "services.html": {
+    "mtime": 1788690465.0701642,
+    "seen": 1788691102.972363,
+    "ast_hash": "9788976c81f8e25d4a5a7205d9d130aa",
+    "semantic_hash": "9788976c81f8e25d4a5a7205d9d130aa"
+  },
+  "work.html": {
+    "mtime": 1788690465.0701642,
+    "seen": 1788691102.9723659,
+    "ast_hash": "92ddc6a66e08b349d7e65d0ed2fec3f5",
+    "semantic_hash": "92ddc6a66e08b349d7e65d0ed2fec3f5"
+  },
+  "assets/images/favicon.png": {
+    "mtime": 1788635869.0580542,
+    "seen": 1788691102.9723682,
+    "ast_hash": "d899c8ae155719a7f12ed1df0913e1e0",
+    "semantic_hash": "d899c8ae155719a7f12ed1df0913e1e0"
+  },
+  "assets/images/logo_brand.png": {
+    "mtime": 1788635869.0580542,
+    "seen": 1788691102.9723704,
+    "ast_hash": "c20613de6c017e4618e4189eb7a7d231",
+    "semantic_hash": "c20613de6c017e4618e4189eb7a7d231"
+  }
+}
