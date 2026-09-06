@@ -117,7 +117,7 @@
 
         /* ── Impact stat strip (dark background) ── */
         .cs-impact-section {
-            padding: 6rem 0;
+            padding: 5rem 0;
             background: var(--dark-bg-alt);
             border-top: 1px solid rgba(255,255,255,.05);
             border-bottom: 1px solid rgba(255,255,255,.05);
@@ -127,43 +127,97 @@
             justify-content: center;
             align-items: center;
             flex-wrap: wrap;
+            font-family: var(--font-sans) !important;
+            gap: 1.5rem 0;
         }
         .cs-stat {
             text-align: center;
-            padding: 2rem 4rem;
+            padding: 1.5rem 2rem;
             flex: 1;
-            min-width: 140px;
+            min-width: 170px;
+            font-family: var(--font-sans) !important;
         }
-        .cs-stat-num {
-            font-size: clamp(3rem, 6vw, 5rem);
-            font-weight: 800;
-            letter-spacing: -.04em;
+        .cs-stat-num,
+        .cs-stat-num span,
+        .stat-counter {
+            font-family: var(--font-sans) !important;
+            font-style: normal !important;
+            font-size: clamp(2rem, 3.6vw, 3.5rem);
+            font-weight: 800 !important;
+            letter-spacing: -.03em;
             background: var(--accent-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            line-height: 1;
+            color: transparent;
+            line-height: 1.15;
+            display: inline-block;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums lining-nums;
         }
         .cs-stat-label {
+            font-family: var(--font-sans) !important;
+            font-style: normal !important;
             font-size: .8rem;
+            font-weight: 600;
             text-transform: uppercase;
             letter-spacing: .08em;
             color: var(--dark-text-muted);
             margin-top: .5rem;
+            line-height: 1.4;
         }
         .cs-stat-divider {
-            width: 1px; height: 80px;
+            width: 1px; height: 75px;
             background: rgba(255,255,255,.08);
             flex-shrink: 0;
         }
 
+        /* Quick Case Study Selector / Jump Links */
+        .cs-nav-pills {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        .cs-nav-pill {
+            padding: .6rem 1.4rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: var(--dark-text);
+            text-decoration: none;
+            font-size: .85rem;
+            font-weight: 600;
+            transition: all var(--trans-fast);
+            background: rgba(255,255,255,.04);
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+        }
+        .cs-nav-pill:hover, .cs-nav-pill.active {
+            border-color: var(--accent-color);
+            background: rgba(115,175,25,.15);
+            color: #fff;
+        }
+
         /* ── Contribution list (light section) ── */
-        .cs-contrib-section { padding: 8rem 0; background: var(--light-bg); }
+        .cs-contrib-section { 
+            padding: 8rem 0; 
+            background: var(--light-bg); 
+            color: var(--light-text);
+        }
         .cs-contrib-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 4rem;
             align-items: start;
+        }
+        .cs-contrib-intro .section-heading,
+        .cs-contrib-section h2 {
+            color: var(--light-text) !important;
+        }
+        .cs-contrib-intro .section-heading .serif-italic,
+        .cs-contrib-section h2 .serif-italic {
+            color: var(--accent-color) !important;
         }
         .cs-contrib-intro p {
             font-size: 1.125rem;
@@ -221,6 +275,73 @@
             margin-top: 2.5rem;
         }
 
+
+        /* ── Step Visual Cards (Prominent & Clear Screenshots) ── */
+        .cs-step-with-img {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 1.5rem 1.75rem;
+            border: 1px solid var(--light-bg-alt);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            transition: transform var(--trans-med), box-shadow var(--trans-med), border-color var(--trans-med);
+        }
+        .cs-step-with-img:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(0,0,0,.08);
+            border-color: rgba(115,175,25,.4);
+        }
+        .cs-step-content-side {
+            display: flex;
+            gap: 1.25rem;
+            align-items: flex-start;
+        }
+        .cs-step-thumb {
+            width: 100%;
+            height: 280px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.12);
+            background: #0d111a;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.14);
+            position: relative;
+            cursor: pointer;
+        }
+        .cs-step-thumb::after {
+            content: '🔍 Click to view full image';
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(15, 23, 42, 0.88);
+            color: #a4d40c;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 20px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(164, 212, 12, 0.3);
+            opacity: 0.9;
+            transition: opacity var(--trans-med), transform var(--trans-med);
+            pointer-events: none;
+        }
+        .cs-step-with-img:hover .cs-step-thumb::after {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+        .cs-step-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+            transition: transform var(--trans-med);
+        }
+        .cs-step-with-img:hover .cs-step-thumb img {
+            transform: scale(1.03);
+        }
+
         /* Responsive */
         @media (max-width: 900px) {
             .cs-cards-grid { grid-template-columns: 1fr; }
@@ -274,191 +395,413 @@
         <section class="page-hero dark-section section-reveal">
             <div class="container">
                 <a href="work.html" class="cs-back">← Back to Our Work</a>
-                <div class="label-tag">CASE STUDY</div>
+                <div class="label-tag">FEATURED CASE STUDIES</div>
                 <h1 class="hero-title">
-                    FMCSA‑Compliant<br>
-                    <span class="serif-italic accent-text">ELD Log File Generation</span>
+                    Real Results &amp;<br>
+                    <span class="serif-italic accent-text">Technical Excellence</span>
                 </h1>
                 <p class="hero-subtitle">
-                    How a targeted feature gave commercial truck drivers a one‑click path to generating regulation‑ready log files — no manual formatting, no errors.
+                    Explore how targeted software automation and precision engineering solved complex business challenges and saved hundreds of hours for our clients.
                 </p>
 
-                <!-- Meta tags -->
-                <div class="cs-meta-row">
+                <!-- Quick Navigation Pills -->
+                <div class="cs-nav-pills">
+                    <a href="#case-study-1" class="cs-nav-pill active">🚛 01. ELD Log File Generation</a>
+                    <a href="#case-study-2" class="cs-nav-pill">⚡ 02. Data Migration Automation</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ════════════ CASE STUDY 01: ELD LOG GENERATION ════════════ -->
+        <div id="case-study-1" style="scroll-margin-top: 100px;">
+            <div class="container" style="padding-top: 3rem; padding-bottom: 1rem;">
+                <div class="label-tag" style="border-color: var(--accent-color); color: var(--accent-color);">CASE STUDY 01</div>
+                <h2 style="font-size: clamp(2rem, 4vw, 3rem); margin-top: 0.5rem; color: var(--dark-text);">
+                    FMCSA‑Compliant <span class="serif-italic accent-text">ELD Log File Generation</span>
+                </h2>
+                <div class="cs-meta-row" style="margin-top: 1rem; margin-bottom: 2rem;">
                     <span class="cs-meta-pill accent">✦ Compliance Feature</span>
                     <span class="cs-meta-pill">🚛 Transportation Tech</span>
-                    <span class="cs-meta-pill">📄 ELD / FMCSA</span>
+                    <span class="cs-meta-pill">📄 ELD / FMCSA Spec</span>
                     <span class="cs-meta-pill">⚙️ Back‑End Logic</span>
                     <span class="cs-meta-pill">✅ Fully Tested</span>
                 </div>
             </div>
-        </section>
 
-        <!-- ════════════ CHALLENGE / SOLUTION / RESULT CARDS ════════════ -->
-        <section class="cs-cards-section section-reveal">
-            <div class="container">
-                <div class="cs-cards-grid">
+            <!-- CHALLENGE / SOLUTION / RESULT CARDS -->
+            <section class="cs-cards-section section-reveal">
+                <div class="container">
+                    <div class="cs-cards-grid">
 
-                    <!-- Challenge -->
-                    <div class="cs-card">
-                        <div class="cs-card-icon">⚠️</div>
-                        <div class="cs-card-label">The Challenge</div>
-                        <h3>No Way to Share Compliant Records</h3>
-                        <p>
-                            Drivers needed a reliable way to share their electronic logging records by email. The application had no feature to produce the exact FMCSA‑mandated file format, leaving drivers at risk of formatting errors every time they needed to submit or share their logs.
-                        </p>
-                    </div>
-
-                    <!-- Solution -->
-                    <div class="cs-card">
-                        <div class="cs-card-icon">💡</div>
-                        <div class="cs-card-label">The Solution</div>
-                        <h3>One‑Click Regulation‑Ready Files</h3>
-                        <p>
-                            I implemented a log‑file generation module that reads the driver's ELD records directly from the application, maps every field to the FMCSA‑required structure, and produces a correctly formatted file ready to share — all without the driver touching any configuration.
-                        </p>
-                    </div>
-
-                    <!-- Result -->
-                    <div class="cs-card">
-                        <div class="cs-card-icon">🏆</div>
-                        <div class="cs-card-label">The Result</div>
-                        <h3>Compliance at the Push of a Button</h3>
-                        <p>
-                            Drivers can now generate a properly structured, regulation‑compliant log file directly from the system. The manual preparation step is gone, and the risk of formatting mistakes during inspections or audits is eliminated completely.
-                        </p>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- ════════════ IMPACT STATS ════════════ -->
-        <section class="cs-impact-section section-reveal">
-            <div class="container">
-                <div class="label-tag" style="display:block; text-align:center; width:fit-content; margin: 0 auto 3rem;">IMPACT AT A GLANCE</div>
-                <div class="cs-impact-grid">
-
-                    <div class="cs-stat">
-                        <div class="cs-stat-num">
-                            <span class="stat-counter" data-target="100" data-suffix="%">0%</span>
-                        </div>
-                        <div class="cs-stat-label">FMCSA Format Compliance</div>
-                    </div>
-
-                    <div class="cs-stat-divider"></div>
-
-                    <div class="cs-stat">
-                        <div class="cs-stat-num">
-                            <span class="stat-counter" data-target="0" data-suffix=" min">– min</span>
-                        </div>
-                        <div class="cs-stat-label">Manual Prep Time</div>
-                    </div>
-
-                    <div class="cs-stat-divider"></div>
-
-                    <div class="cs-stat">
-                        <div class="cs-stat-num">
-                            <span class="stat-counter" data-target="1" data-suffix=" click">0</span>
-                        </div>
-                        <div class="cs-stat-label">To Generate & Share</div>
-                    </div>
-
-                    <div class="cs-stat-divider"></div>
-
-                    <div class="cs-stat">
-                        <div class="cs-stat-num">
-                            <span class="stat-counter" data-target="0" data-suffix=" errors">–</span>
-                        </div>
-                        <div class="cs-stat-label">Formatting Errors on File Output</div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- ════════════ TECH PILLS ════════════ -->
-        <section class="cs-tech-section section-reveal">
-            <div class="container">
-                <div class="label-tag" style="display:block; text-align:center; width:fit-content; margin: 0 auto;">TECHNOLOGIES & SKILLS</div>
-                <div class="cs-tech-pills">
-                    <div class="pill"><span class="star">✦</span> ELD / FMCSA Spec</div>
-                    <div class="pill highlight"><span class="star">✦</span> File Generation Logic</div>
-                    <div class="pill"><span class="star">✦</span> Data Mapping</div>
-                    <div class="pill highlight"><span class="star">✦</span> Workflow Integration</div>
-                    <div class="pill"><span class="star">✦</span> Compliance Testing</div>
-                    <div class="pill"><span class="star">✦</span> Backend Development</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ════════════ CONTRIBUTIONS ════════════ -->
-        <section class="cs-contrib-section section-reveal">
-            <div class="container">
-                <div class="cs-contrib-grid">
-
-                    <!-- Left: Intro copy -->
-                    <div class="cs-contrib-intro">
-                        <div class="label-tag" style="border-color: var(--light-text); color: var(--light-text);">MY CONTRIBUTION</div>
-                        <h2 class="section-heading">
-                            What I <span class="serif-italic">Built &amp; Delivered</span>
-                        </h2>
-                        <p>
-                            This was a full‑stack implementation task — starting from reading the FMCSA electronic logging specification, through writing and wiring the generation logic, all the way to testing the output against the spec to confirm every single field was correct.
-                        </p>
-                        <p style="margin-top:1rem;">
-                            The feature was then integrated cleanly into the existing driver workflow so that it felt like a natural part of the product rather than a bolted‑on addition.
-                        </p>
-                        <a href="contact.html" class="btn-solid mt-2">DISCUSS A SIMILAR PROJECT</a>
-                    </div>
-
-                    <!-- Right: Step cards -->
-                    <div class="cs-steps">
-
-                        <div class="cs-step">
-                            <div class="cs-step-num">01</div>
-                            <div class="cs-step-body">
-                                <h4>Analyzed the Required ELD / FMCSA File Structure</h4>
-                                <p>Read the official FMCSA electronic logging specification to understand every required field, segment ordering, and formatting rule before writing a single line of code.</p>
-                            </div>
+                        <!-- Challenge -->
+                        <div class="cs-card">
+                            <div class="cs-card-icon">⚠️</div>
+                            <div class="cs-card-label">The Challenge</div>
+                            <h3>No Way to Share Compliant Records</h3>
+                            <p>
+                                Drivers needed a reliable way to share their electronic logging records by email. The application had no feature to produce the exact FMCSA‑mandated file format, leaving drivers at risk of formatting errors every time they needed to submit or share their logs.
+                            </p>
                         </div>
 
-                        <div class="cs-step">
-                            <div class="cs-step-num">02</div>
-                            <div class="cs-step-body">
-                                <h4>Implemented the File‑Generation Logic</h4>
-                                <p>Built the core module that assembles the file from scratch — writing each data segment in the exact sequence and format prescribed by the regulation.</p>
-                            </div>
+                        <!-- Solution -->
+                        <div class="cs-card">
+                            <div class="cs-card-icon">💡</div>
+                            <div class="cs-card-label">The Solution</div>
+                            <h3>One‑Click Regulation‑Ready Files</h3>
+                            <p>
+                                I implemented a log‑file generation module that reads the driver's ELD records directly from the application, maps every field to the FMCSA‑required structure, and produces a correctly formatted file ready to share — all without the driver touching any configuration.
+                            </p>
                         </div>
 
-                        <div class="cs-step">
-                            <div class="cs-step-num">03</div>
-                            <div class="cs-step-body">
-                                <h4>Mapped Application Data to the Required Format</h4>
-                                <p>Connected every internal data model field to its corresponding FMCSA output field, handling edge cases like missing values and data‑type conversions.</p>
-                            </div>
-                        </div>
-
-                        <div class="cs-step">
-                            <div class="cs-step-num">04</div>
-                            <div class="cs-step-body">
-                                <h4>Added the Feature to the Existing Workflow</h4>
-                                <p>Integrated the generation trigger into the driver‑facing UI so the feature felt native — one action in the existing flow, not an extra detour.</p>
-                            </div>
-                        </div>
-
-                        <div class="cs-step">
-                            <div class="cs-step-num">05</div>
-                            <div class="cs-step-body">
-                                <h4>Tested Generated Records Against the Expected Structure</h4>
-                                <p>Validated every produced file against the specification, comparing field by field to confirm 100% structural compliance before shipping.</p>
-                            </div>
+                        <!-- Result -->
+                        <div class="cs-card">
+                            <div class="cs-card-icon">🏆</div>
+                            <div class="cs-card-label">The Result</div>
+                            <h3>Compliance at the Push of a Button</h3>
+                            <p>
+                                Drivers can now generate a properly structured, regulation‑compliant log file directly from the system. The manual preparation step is gone, and the risk of formatting mistakes during inspections or audits is eliminated completely.
+                            </p>
                         </div>
 
                     </div>
                 </div>
+            </section>
+
+            <!-- IMPACT STATS -->
+            <section class="cs-impact-section section-reveal">
+                <div class="container">
+                    <div class="label-tag" style="display:block; text-align:center; width:fit-content; margin: 0 auto 3rem;">IMPACT AT A GLANCE</div>
+                    <div class="cs-impact-grid">
+
+                        <div class="cs-stat">
+                            <div class="cs-stat-num">
+                                <span class="stat-counter" data-target="100" data-suffix="%">0%</span>
+                            </div>
+                            <div class="cs-stat-label">FMCSA Format Compliance</div>
+                        </div>
+
+                        <div class="cs-stat-divider"></div>
+
+                        <div class="cs-stat">
+                            <div class="cs-stat-num">
+                                <span class="stat-counter" data-target="0" data-suffix=" min">– min</span>
+                            </div>
+                            <div class="cs-stat-label">Manual Prep Time</div>
+                        </div>
+
+                        <div class="cs-stat-divider"></div>
+
+                        <div class="cs-stat">
+                            <div class="cs-stat-num">
+                                <span class="stat-counter" data-target="1" data-suffix=" click">0</span>
+                            </div>
+                            <div class="cs-stat-label">To Generate &amp; Share</div>
+                        </div>
+
+                        <div class="cs-stat-divider"></div>
+
+                        <div class="cs-stat">
+                            <div class="cs-stat-num">
+                                <span class="stat-counter" data-target="0" data-suffix=" errors">–</span>
+                            </div>
+                            <div class="cs-stat-label">Formatting Errors on File Output</div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- TECH PILLS -->
+            <section class="cs-tech-section section-reveal">
+                <div class="container">
+                    <div class="label-tag" style="display:block; text-align:center; width:fit-content; margin: 0 auto;">TECHNOLOGIES &amp; SKILLS</div>
+                    <div class="cs-tech-pills">
+                        <div class="pill"><span class="star">✦</span> ELD / FMCSA Spec</div>
+                        <div class="pill highlight"><span class="star">✦</span> File Generation Logic</div>
+                        <div class="pill"><span class="star">✦</span> Data Mapping</div>
+                        <div class="pill highlight"><span class="star">✦</span> Workflow Integration</div>
+                        <div class="pill"><span class="star">✦</span> Compliance Testing</div>
+                        <div class="pill"><span class="star">✦</span> Backend Development</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONTRIBUTIONS -->
+            <section class="cs-contrib-section section-reveal">
+                <div class="container">
+                    <div class="cs-contrib-grid">
+
+                        <!-- Left: Intro copy -->
+                        <div class="cs-contrib-intro">
+                            <div class="label-tag" style="border-color: var(--light-text); color: var(--light-text);">MY CONTRIBUTION</div>
+                            <h2 class="section-heading" style="color: var(--light-text) !important;">
+                                What I <span class="serif-italic" style="color: var(--accent-color) !important;">Built &amp; Delivered</span>
+                            </h2>
+                            <p>
+                                This was a full‑stack implementation task — starting from reading the FMCSA electronic logging specification, through writing and wiring the generation logic, all the way to testing the output against the spec to confirm every single field was correct.
+                            </p>
+                            <p style="margin-top:1rem;">
+                                The feature was then integrated cleanly into the existing driver workflow so that it felt like a natural part of the product rather than a bolted‑on addition.
+                            </p>
+                            <a href="contact.html" class="btn-solid mt-2">DISCUSS A SIMILAR PROJECT</a>
+                        </div>
+
+                        <!-- Right: Step cards with small visual screenshot snapshots -->
+                        <div class="cs-steps">
+
+                            <div class="cs-step-with-img">
+                                <div class="cs-step-content-side">
+                                    <div class="cs-step-num">01</div>
+                                    <div class="cs-step-body">
+                                        <h4>Analyzed the Required ELD / FMCSA File Structure</h4>
+                                        <p>Read the official FMCSA electronic logging specification to understand every required field, segment ordering, and formatting rule before writing a single line of code.</p>
+                                    </div>
+                                </div>
+                                <div class="cs-step-thumb">
+                                    <img src="assets/images/cs1_step1_spec_analysis.png" alt="FMCSA Spec Analysis UI Snapshot" loading="lazy" />
+                                </div>
+                            </div>
+
+                            <div class="cs-step-with-img">
+                                <div class="cs-step-content-side">
+                                    <div class="cs-step-num">02</div>
+                                    <div class="cs-step-body">
+                                        <h4>Implemented the File‑Generation Logic</h4>
+                                        <p>Built the core module that assembles the file from scratch — writing each data segment in the exact sequence and format prescribed by the regulation.</p>
+                                    </div>
+                                </div>
+                                <div class="cs-step-thumb">
+                                    <img src="assets/images/cs1_step2_export_button.png" alt="One-Click File Generation UI Snapshot" loading="lazy" />
+                                </div>
+                            </div>
+
+                            <div class="cs-step-with-img">
+                                <div class="cs-step-content-side">
+                                    <div class="cs-step-num">03</div>
+                                    <div class="cs-step-body">
+                                        <h4>Mapped Application Data to the Required Format</h4>
+                                        <p>Connected every internal data model field to its corresponding FMCSA output field, handling edge cases like missing values and data‑type conversions.</p>
+                                    </div>
+                                </div>
+                                <div class="cs-step-thumb">
+                                    <img src="assets/images/cs1_step3_data_mapping.png" alt="Data Mapping UI Snapshot" loading="lazy" />
+                                </div>
+                            </div>
+
+                            <div class="cs-step">
+                                <div class="cs-step-num">04</div>
+                                <div class="cs-step-body">
+                                    <h4>Added the Feature to the Existing Workflow</h4>
+                                    <p>Integrated the generation trigger into the driver‑facing UI so the feature felt native — one action in the existing flow, not an extra detour.</p>
+                                </div>
+                            </div>
+
+                            <div class="cs-step">
+                                <div class="cs-step-num">05</div>
+                                <div class="cs-step-body">
+                                    <h4>Tested Generated Records Against the Expected Structure</h4>
+                                    <p>Validated every produced file against the specification, comparing field by field to confirm 100% structural compliance before shipping.</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ════════════ CASE STUDY 02: DATA MIGRATION AUTOMATION ════════════ -->
+        <div id="case-study-2" style="scroll-margin-top: 100px; border-top: 2px dashed rgba(255,255,255,0.08); padding-top: 4rem;">
+            <div class="container" style="padding-bottom: 2rem;">
+                <div class="label-tag" style="border-color: var(--accent-color); color: var(--accent-color);">CASE STUDY 02</div>
+                <h2 style="font-size: clamp(2.2rem, 5vw, 3.8rem); margin-top: 0.5rem; color: var(--dark-text);">
+                    Automating a Large-Scale <span class="serif-italic accent-text">Data Migration</span>
+                </h2>
+                <p style="font-size: 1.15rem; color: var(--dark-text-muted); max-width: 750px; margin-top: 1rem; line-height: 1.7;">
+                    How custom software automation transformed 2 months of high-risk, tedious manual database transfer into a 4-hour flawless, 100% accurate migration.
+                </p>
+                <div class="cs-meta-row" style="margin-top: 1.5rem;">
+                    <span class="cs-meta-pill accent">✦ Automated ETL Engine</span>
+                    <span class="cs-meta-pill">💾 Database Architecture</span>
+                    <span class="cs-meta-pill">🔄 Schema Mapping</span>
+                    <span class="cs-meta-pill">⚡ 99% Time Savings</span>
+                    <span class="cs-meta-pill">🔒 100% Data Integrity</span>
+                </div>
             </div>
-        </section>
+
+            <!-- CHALLENGE / SOLUTION / RESULT CARDS -->
+            <section class="cs-cards-section section-reveal">
+                <div class="container">
+                    <div class="cs-cards-grid">
+
+                        <!-- Challenge -->
+                        <div class="cs-card">
+                            <div class="cs-card-icon">⚠️</div>
+                            <div class="cs-card-label">The Challenge</div>
+                            <h3>2 Months of Manual Transfer &amp; High Risk</h3>
+                            <p>
+                                The client was migrating from an old software system to a new platform. The existing data had to be transferred while maintaining relationships, business rules, and data consistency. Performing the migration manually was estimated to take around two months of monotonous, error-prone human effort.
+                            </p>
+                        </div>
+
+                        <!-- Solution -->
+                        <div class="cs-card">
+                            <div class="cs-card-icon">💡</div>
+                            <div class="cs-card-label">The Solution</div>
+                            <h3>Automated Migration &amp; Schema Engine</h3>
+                            <p>
+                                I analyzed the structure of the legacy database and mapped it to the new system. I developed an automated migration process to transform, validate, and transfer the data while handling differences between the old and new database structures seamlessly.
+                            </p>
+                        </div>
+
+                        <!-- Result -->
+                        <div class="cs-card">
+                            <div class="cs-card-icon">🏆</div>
+                            <div class="cs-card-label">The Result</div>
+                            <h3>2 Months Reduced to ~4 Hours</h3>
+                            <p>
+                                A process that could have required approximately 2 months of manual work was reduced to around 4 hours through automation. Zero lost records, zero broken entity links, and 100% operational readiness for the client on Day 1.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- IMPACT STATS -->
+            <section class="cs-impact-section section-reveal">
+                <div class="container">
+                    <div class="label-tag" style="display:block; text-align:center; width:fit-content; margin: 0 auto 3rem;">IMPACT AT A GLANCE</div>
+                    <div class="cs-impact-grid">
+
+                        <div class="cs-stat">
+                            <div class="cs-stat-num">
+                                <span class="stat-counter" data-target="99" data-suffix="%">0%</span>
+                            </div>
+                            <div class="cs-stat-label">Time Saved (2 Mo → 4 Hr)</div>
+                        </div>
+
+                        <div class="cs-stat-divider"></div>
+
+                        <div class="cs-stat">
+                            <div class="cs-stat-num">
+                                <span class="stat-counter" data-target="4" data-suffix=" hrs">0 hrs</span>
+                            </div>
+                            <div class="cs-stat-label">Automated Execution Time</div>
+                        </div>
+
+                        <div class="cs-stat-divider"></div>
+
+                        <div class="cs-stat">
+                            <div class="cs-stat-num">
+                                <span class="stat-counter" data-target="100" data-suffix="%">0%</span>
+                            </div>
+                            <div class="cs-stat-label">Data &amp; Relationship Consistency</div>
+                        </div>
+
+                        <div class="cs-stat-divider"></div>
+
+                        <div class="cs-stat">
+                            <div class="cs-stat-num">
+                                <span class="stat-counter" data-target="0" data-suffix=" errors">0</span>
+                            </div>
+                            <div class="cs-stat-label">Manual Copy-Paste Errors</div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- TECH PILLS -->
+            <section class="cs-tech-section section-reveal">
+                <div class="container">
+                    <div class="label-tag" style="display:block; text-align:center; width:fit-content; margin: 0 auto;">TECHNOLOGIES &amp; SKILLS</div>
+                    <div class="cs-tech-pills">
+                        <div class="pill"><span class="star">✦</span> Database Architecture</div>
+                        <div class="pill highlight"><span class="star">✦</span> Automated Data Migration</div>
+                        <div class="pill"><span class="star">✦</span> Schema Mapping</div>
+                        <div class="pill highlight"><span class="star">✦</span> ETL Pipeline Logic</div>
+                        <div class="pill"><span class="star">✦</span> Data Cleaning &amp; Validation</div>
+                        <div class="pill"><span class="star">✦</span> Relational Integrity Verification</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONTRIBUTIONS (CLIENT-FRIENDLY EXPLANATION) -->
+            <section class="cs-contrib-section section-reveal">
+                <div class="container">
+                    <div class="cs-contrib-grid">
+
+                        <!-- Left: Intro copy for Client -->
+                        <div class="cs-contrib-intro">
+                            <div class="label-tag" style="border-color: var(--light-text); color: var(--light-text);">HOW IT WORKS</div>
+                            <h2 class="section-heading" style="color: var(--light-text) !important;">
+                                Easily Understandable: <span class="serif-italic" style="color: var(--accent-color) !important;">How We Solved It</span>
+                            </h2>
+                            <p>
+                                When a business upgrades software systems, moving historical data manually is like re-typing thousands of spreadsheets by hand. It's slow, expensive, and a single mistake can break customer records or invoice histories.
+                            </p>
+                            <p style="margin-top:1rem;">
+                                Instead of manual data entry, we engineered an automated data pipeline. This tool automatically extracted data from the legacy system, restructured and validated every entry, re-connected relational links, and pushed everything into the new platform flawlessly.
+                            </p>
+                            <a href="contact.html" class="btn-solid mt-2">NEED DATA AUTOMATION?</a>
+                        </div>
+
+                        <!-- Right: Step cards with small visual screenshot snapshots -->
+                        <div class="cs-steps">
+
+                            <div class="cs-step-with-img">
+                                <div class="cs-step-content-side">
+                                    <div class="cs-step-num">01</div>
+                                    <div class="cs-step-body">
+                                        <h4>Audited the Legacy Database &amp; Business Rules</h4>
+                                        <p>Analyzed how the old system stored data, mapping out tables, relationships, and hidden logic before writing transformation rules.</p>
+                                    </div>
+                                </div>
+                                <div class="cs-step-thumb">
+                                    <img src="assets/images/cs2_step1_legacy_schema.png" alt="Legacy DB Schema Mapping UI Snapshot" loading="lazy" />
+                                </div>
+                            </div>
+
+                            <div class="cs-step-with-img">
+                                <div class="cs-step-content-side">
+                                    <div class="cs-step-num">02</div>
+                                    <div class="cs-step-body">
+                                        <h4>Engineered Automated Migration Pipeline</h4>
+                                        <p>Developed high-speed extraction scripts that automatically cleaned, reformatted, and transformed legacy records in batch operations.</p>
+                                    </div>
+                                </div>
+                                <div class="cs-step-thumb">
+                                    <img src="assets/images/cs2_step2_etl_pipeline.png" alt="Automated ETL Data Pipeline UI Snapshot" loading="lazy" />
+                                </div>
+                            </div>
+
+                            <div class="cs-step-with-img">
+                                <div class="cs-step-content-side">
+                                    <div class="cs-step-num">03</div>
+                                    <div class="cs-step-body">
+                                        <h4>Executed ~4-Hour Migration Rollout</h4>
+                                        <p>Ran the automated migration seamlessly, compressing an estimated 2-month manual nightmare into just 4 hours of error-free execution.</p>
+                                    </div>
+                                </div>
+                                <div class="cs-step-thumb">
+                                    <img src="assets/images/cs2_step3_migration_progress.png" alt="4-Hour Migration Progress UI Snapshot" loading="lazy" />
+                                </div>
+                            </div>
+
+                            <div class="cs-step">
+                                <div class="cs-step-num">04</div>
+                                <div class="cs-step-body">
+                                    <h4>Automated Integrity &amp; Relationship Checks</h4>
+                                    <p>Implemented automated validation rules to ensure customer profiles, transaction histories, and linked entities remained 100% intact.</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
 
         <!-- ════════════ CTA BAND ════════════ -->
         <section class="cta-band dark-section section-reveal">
@@ -636,6 +979,52 @@
         </div>
     </footer>
 
+    <!-- Lightbox Modal for Full Resolution Screenshot Viewing -->
+    <div id="cs-lightbox-modal" style="display:none; position:fixed; inset:0; z-index:99999; background:rgba(0,0,0,0.92); backdrop-filter:blur(10px); justify-content:center; align-items:center; padding:2rem;">
+        <span id="cs-lightbox-close" style="position:absolute; top:20px; right:30px; color:#fff; font-size:3rem; cursor:pointer; font-weight:300; z-index:100000; line-height:1;">&times;</span>
+        <img id="cs-lightbox-img" src="" alt="Enlarged Case Study Visual Snapshot" style="max-width:92vw; max-height:88vh; border-radius:14px; box-shadow:0 25px 60px rgba(0,0,0,0.9), 0 0 40px rgba(164,212,12,0.25); border:1px solid rgba(255,255,255,0.2); object-fit:contain;" />
+    </div>
+
     <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const pills = document.querySelectorAll('.cs-nav-pill');
+            pills.forEach(pill => {
+                pill.addEventListener('click', function() {
+                    pills.forEach(p => p.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Lightbox functionality for step screenshot thumbnails
+            const lightbox = document.getElementById('cs-lightbox-modal');
+            const lightboxImg = document.getElementById('cs-lightbox-img');
+            const lightboxClose = document.getElementById('cs-lightbox-close');
+
+            document.querySelectorAll('.cs-step-thumb').forEach(thumb => {
+                thumb.addEventListener('click', () => {
+                    const img = thumb.querySelector('img');
+                    if (img) {
+                        lightboxImg.src = img.src;
+                        lightbox.style.display = 'flex';
+                        document.body.style.overflow = 'hidden';
+                    }
+                });
+            });
+
+            const closeLightbox = () => {
+                lightbox.style.display = 'none';
+                document.body.style.overflow = '';
+            };
+
+            if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+            if (lightbox) lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox || e.target === lightboxClose) closeLightbox();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && lightbox.style.display === 'flex') closeLightbox();
+            });
+        });
+    </script>
 </body>
 </html>

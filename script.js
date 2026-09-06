@@ -77,37 +77,46 @@ document.addEventListener('DOMContentLoaded', () => {
         revealOnScroll.observe(el);
     });
 
-    // ── Running Stat Counter Animation ─────────────────────
+    // ── Running Stat Counter Animation (Re-triggers on Viewport Re-entry) ──
     const counters = document.querySelectorAll('.stat-counter');
     if (counters.length > 0) {
-        const counterObserver = new IntersectionObserver((entries, observer) => {
+        const counterObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
+                const counter = entry.target;
+                const target = parseInt(counter.getAttribute('data-target'), 10) || 0;
+                const prefix = counter.getAttribute('data-prefix') || '';
+                const suffix = counter.getAttribute('data-suffix') || '';
+
                 if (entry.isIntersecting) {
-                    const counter = entry.target;
-                    const target = parseInt(counter.getAttribute('data-target'), 10) || 0;
-                    const prefix = counter.getAttribute('data-prefix') || '';
-                    const suffix = counter.getAttribute('data-suffix') || '';
+                    if (counter.animFrameId) {
+                        cancelAnimationFrame(counter.animFrameId);
+                    }
+
                     const duration = 2000; // 2 seconds counting animation
                     const startTime = performance.now();
 
                     const animateCounter = (currentTime) => {
                         const elapsed = currentTime - startTime;
                         const progress = Math.min(elapsed / duration, 1);
-                        // Smooth cubic deceleration easing
                         const easeOut = 1 - Math.pow(1 - progress, 3);
                         const currentVal = Math.floor(easeOut * target);
 
                         counter.textContent = prefix + currentVal + suffix;
 
                         if (progress < 1) {
-                            requestAnimationFrame(animateCounter);
+                            counter.animFrameId = requestAnimationFrame(animateCounter);
                         } else {
                             counter.textContent = prefix + target + suffix;
                         }
                     };
 
-                    requestAnimationFrame(animateCounter);
-                    observer.unobserve(counter);
+                    counter.animFrameId = requestAnimationFrame(animateCounter);
+                } else {
+                    // Reset counter when out of view so it restarts when entering screen again
+                    if (counter.animFrameId) {
+                        cancelAnimationFrame(counter.animFrameId);
+                    }
+                    counter.textContent = prefix + '0' + suffix;
                 }
             });
         }, { threshold: 0.15 });
@@ -433,5 +442,165 @@ document.addEventListener('DOMContentLoaded', () => {
             window.open(waUrl, '_blank');
         });
     }
+
+    // ── Animated Rotating Green React Symbols for Dark Background Sections ──
+    function initReactParticles() {
+        const darkSections = document.querySelectorAll('.dark-section, .page-hero, .cs-cards-section, .cs-tech-section, footer');
+        if (darkSections.length === 0) return;
+
+        darkSections.forEach(section => {
+            // Exclude cs-impact-section as requested
+            if (section.classList.contains('cs-impact-section')) return;
+            if (section.querySelector('.react-canvas-bg')) return;
+
+            const style = window.getComputedStyle(section);
+            if (style.position === 'static') {
+                section.style.position = 'relative';
+            }
+            if (style.overflow !== 'hidden') {
+                section.style.overflow = 'hidden';
+            }
+
+            Array.from(section.children).forEach(child => {
+                const childStyle = window.getComputedStyle(child);
+                if (childStyle.position === 'static') {
+                    child.style.position = 'relative';
+                }
+                const currentZ = parseInt(window.getComputedStyle(child).zIndex, 10);
+                if (isNaN(currentZ) || currentZ <= 1) {
+                    child.style.zIndex = '2';
+                }
+            });
+
+            const canvas = document.createElement('canvas');
+            canvas.className = 'react-canvas-bg';
+            canvas.style.position = 'absolute';
+            canvas.style.top = '0';
+            canvas.style.left = '0';
+            canvas.style.width = '100%';
+            canvas.style.height = '100%';
+            canvas.style.pointerEvents = 'none';
+            canvas.style.zIndex = '1';
+            section.prepend(canvas);
+
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = section.offsetWidth;
+            let height = canvas.height = section.offsetHeight;
+
+            const resizeObserver = new ResizeObserver(() => {
+                width = canvas.width = section.offsetWidth;
+                height = canvas.height = section.offsetHeight;
+            });
+            resizeObserver.observe(section);
+
+            // Sparse count & collision prevention (guarantees NO overlapping symbols)
+            const count = Math.max(2, Math.floor((width * height) / 200000));
+            const particles = [];
+            const maxAttempts = 150;
+
+            for (let i = 0; i < count; i++) {
+                let attempts = 0;
+                let validPosition = false;
+                let particle = null;
+
+                while (!validPosition && attempts < maxAttempts) {
+                    attempts++;
+                    const radius = Math.random() * 18 + 22; // 22px to 40px radius
+                    const padding = radius + 30;
+
+                    // Keep away from screen edges
+                    const x = Math.random() * Math.max(10, width - padding * 2) + padding;
+                    const y = Math.random() * Math.max(10, height - padding * 2) + padding;
+
+                    // Verify distance against all existing particles in this section
+                    let overlaps = false;
+                    for (let j = 0; j < particles.length; j++) {
+                        const other = particles[j];
+                        const dx = x - other.x;
+                        const dy = y - other.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        const minDist = radius + other.radius + 100; // Minimum 100px space between symbol boundaries!
+
+                        if (dist < minDist) {
+                            overlaps = true;
+                            break;
+                        }
+                    }
+
+                    if (!overlaps) {
+                        validPosition = true;
+                        particle = {
+                            x: x,
+                            y: y,
+                            radius: radius,
+                            angle: Math.random() * Math.PI * 2,
+                            vAngle: (Math.random() > 0.5 ? 1 : -1) * (Math.random() * 0.006 + 0.003),
+                            baseOpacity: Math.random() * 0.03 + 0.035, // Faint ambient watermark opacity
+                            pulseFactor: Math.random() * Math.PI * 2,
+                            pulseSpeed: Math.random() * 0.01 + 0.003
+                        };
+                    }
+                }
+
+                if (particle) {
+                    particles.push(particle);
+                }
+            }
+
+            function drawReactSymbol(x, y, radius, angle, opacity) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(angle);
+
+                // Very faint green stroke & nucleus fill
+                ctx.strokeStyle = `rgba(164, 212, 12, ${opacity})`;
+                ctx.fillStyle = `rgba(115, 175, 25, ${opacity * 1.2})`;
+                ctx.lineWidth = Math.max(1.2, radius * 0.07);
+
+                // Draw 3 rotated orbiting rings
+                for (let i = 0; i < 3; i++) {
+                    ctx.save();
+                    ctx.rotate((i * Math.PI) / 3);
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, radius, radius * 0.38, 0, 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+
+                // Center nucleus dot
+                ctx.beginPath();
+                ctx.arc(0, 0, radius * 0.2, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            let isVisible = true;
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    isVisible = entry.isIntersecting;
+                });
+            }, { threshold: 0.02 });
+            observer.observe(section);
+
+            function loop() {
+                if (isVisible && width > 0 && height > 0) {
+                    ctx.clearRect(0, 0, width, height);
+
+                    particles.forEach(p => {
+                        // Rotate ONLY (no floating / running across screen)
+                        p.angle += p.vAngle;
+                        p.pulseFactor += p.pulseSpeed;
+
+                        const currentOpacity = p.baseOpacity + Math.sin(p.pulseFactor) * 0.015;
+                        drawReactSymbol(p.x, p.y, p.radius, p.angle, Math.max(0.02, currentOpacity));
+                    });
+                }
+                requestAnimationFrame(loop);
+            }
+            loop();
+        });
+    }
+    initReactParticles();
 });
 
