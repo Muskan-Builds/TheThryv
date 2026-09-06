@@ -1762,6 +1762,18 @@ h1, h2, h3, h4, h5, h6 {
   transition: transform var(--trans-med);
 }
 
+.card-image-emicron {
+  background: linear-gradient(135deg, #0b1e36 0%, #153e6d 100%);
+  position: relative;
+  transition: transform var(--trans-med);
+}
+
+.card-image-elevates {
+  background: linear-gradient(135deg, #1c0e2e 0%, #3e1b5c 100%);
+  position: relative;
+  transition: transform var(--trans-med);
+}
+
 .card-image-awadh {
   background: linear-gradient(135deg, #290b0b 0%, #4f1515 100%);
   position: relative;
