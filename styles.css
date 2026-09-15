@@ -1770,6 +1770,12 @@ h1, h2, h3, h4, h5, h6 {
   transition: transform var(--trans-med);
 }
 
+.card-image-getgoodleads {
+  background: linear-gradient(135deg, #0b132b 0%, #1c2541 50%, #3a506b 100%);
+  position: relative;
+  transition: transform var(--trans-med);
+}
+
 .card-image-learnees {
   background: linear-gradient(135deg, #072130 0%, #11425c 100%);
   position: relative;
