@@ -168,7 +168,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Form Submission Handler (Sends email to thethryvmedia@gmail.com)
+    // Form Submission Handler (Sends email to info@thethryvmedia.com)
     const form = document.getElementById('contact-form');
     if (form) {
         form.addEventListener('submit', async (e) => {
@@ -193,7 +193,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const message = formData.get('message') || '';
 
             try {
-                const response = await fetch('https://formsubmit.co/ajax/thethryvmedia@gmail.com', {
+                const response = await fetch('https://formsubmit.co/ajax/info@thethryvmedia.com', {
                     method: 'POST',
                     body: formData,
                     headers: {
@@ -211,7 +211,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         statusMsg.style.backgroundColor = 'rgba(16, 185, 129, 0.15)';
                         statusMsg.style.color = '#10B981';
                         statusMsg.style.border = '1px solid rgba(16, 185, 129, 0.3)';
-                        statusMsg.innerHTML = 'Thank you! Your query has been sent to <strong>thethryvmedia@gmail.com</strong>. We will get back to you shortly.';
+                        statusMsg.innerHTML = 'Thank you! Your query has been sent to <strong>info@thethryvmedia.com</strong>. We will get back to you shortly.';
                     }
                     form.reset();
                 } else {
@@ -223,8 +223,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 const mailtoSubject = encodeURIComponent(`New Project Query from ${name}`);
                 const mailtoBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nService Interested In: ${service}\n\nProject Details:\n${message}`);
                 
-                const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=thethryvmedia@gmail.com&su=${mailtoSubject}&body=${mailtoBody}`;
-                const mailtoUrl = `mailto:thethryvmedia@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+                const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=info@thethryvmedia.com&su=${mailtoSubject}&body=${mailtoBody}`;
+                const mailtoUrl = `mailto:info@thethryvmedia.com?subject=${mailtoSubject}&body=${mailtoBody}`;
 
                 // Open Gmail Compose in new tab, or fallback to standard mailto
                 const newWin = window.open(gmailUrl, '_blank');
@@ -241,7 +241,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     statusMsg.style.backgroundColor = 'rgba(16, 185, 129, 0.15)';
                     statusMsg.style.color = '#10B981';
                     statusMsg.style.border = '1px solid rgba(16, 185, 129, 0.3)';
-                    statusMsg.innerHTML = 'Your query has been opened in Gmail for <strong>thethryvmedia@gmail.com</strong>.';
+                    statusMsg.innerHTML = 'Your query has been opened in Gmail for <strong>info@thethryvmedia.com</strong>.';
                 }
                 form.reset();
             } finally {
